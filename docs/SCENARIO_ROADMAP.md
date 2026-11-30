@@ -51,7 +51,7 @@ Premises can be adjusted when a scenario is built. The core event, the primary c
 | 19 | Hollow Crown | A deposed governor holds a relay station's staff hostage | Reading people and detecting lies | Dr. Osei (Medical) | **done** (v0.8.20) |
 | 20 | Gravity's Edge | A once-in-a-millennium neutron star flyby: how long dare the Halcyon stay? | Gut call: judging risk | Chief Okafor (Engineering) | **done** (v0.8.21) |
 | 21 | The Ninefold Lock | A survey team trapped by an abandoned depot's nine-lock defence logic | Deduction and reasoning | Lt. Cmdr. Rask (Tactical) | **done** (v0.8.22) |
-| 22 | Exodus at Cinder Vale | Nine refugee ships, one closing jump window | Triage and sacrifice | Cmdr. Marrow (XO) | planned |
+| 22 | Exodus at Cinder Vale | Nine refugee ships, one closing jump window | Triage and sacrifice | Cmdr. Marrow (XO) | **done** (v0.8.23) |
 | 23 | Wake of the Sundered | A Directorate warship with a comatose crew on a runaway course toward a station | The engineer improvising | Chief Okafor (Engineering) | planned |
 | 24 | Honour Bound | A clan captain demands a ritual test of nerve: two ships on a collision course | Gut and nerve: holding your course | Ens. Adeyemi (Helm) | planned |
 | 25 | Shards of Oriel | A pre-human archive wakes on a moon both powers claim | Relying on the science officer | Lt. Varga (Science) | planned |
@@ -93,6 +93,7 @@ Premises can be adjusted when a scenario is built. The core event, the primary c
 - #19 Hollow Crown shipped as reading people and detecting lies (secondary: restraint, not storming the relay). Its pivotal officer, Dr. Osei, differs from #18's (Szabo), and its primary challenge differs from #15–#18 (tactical cunning; science officer; ethics under orders; the comms officer cracking a code).
 - #20 Gravity's Edge shipped as a gut call: judging risk with no clear line (secondary: the engineer's readings, which may be wrong). Its pivotal officer, Chief Okafor, differs from #19's (Osei), and its primary challenge differs from #16–#19 (science officer; ethics under orders; the comms officer cracking a code; reading people).
 - #21 The Ninefold Lock shipped as deduction and reasoning (secondary: timing, the team's air and the Screen's cycle). Its pivotal officer, Lt. Cmdr. Rask, differs from #20's (Okafor), and its primary challenge differs from #17–#20 (ethics under orders; the comms officer cracking a code; reading people; a gut call).
+- #22 Exodus at Cinder Vale shipped as triage and sacrifice (secondary: reading people, the two lying ships). Its pivotal officer, Cmdr. Marrow, differs from #21's (Rask), and its primary challenge differs from #18–#21 (the comms officer cracking a code; reading people; a gut call; deduction and reasoning).
 - No primary challenge appears more than three times, and no two consecutive simulations share one or the same pivotal officer.
 - **Pivotal officers across #1–#30:** Szabo 4, Varga 5, Okafor 5, Rask 4, Adeyemi 4, Osei 4, Marrow 4 (including the capstone).
 
@@ -796,20 +797,31 @@ Nothing was added to ISA-COM-001.
 **Overlap notes:** #7 is deduction about people and their movements, not a machine's logic. #18's cipher is opened by understanding a person; here the Keystone's answer is read off the depot's own state. #15 is a fight against people with nerve, not a lock. In #14 and #16 the obstacle is reaching people whose place is uncertain; here the team's place is known, and the obstacle is the lock's rules. #25 is a claim dispute over a discovery; nothing here is disputed or discovered. #10 stays a restraint exercise with different triggers. No three-ship standoff: the Ordinal arrives alone, and the only vessels are the Halcyon and the cutter. Primary challenge is used twice (#7, #21), within the cap; the primary and pivotal officer differ from #20 (gut call, Okafor), and the primary differs from #17–#20.
 
 ### 22. Exodus at Cinder Vale
-**Premise.** Nine refugee ships are fleeing a collapsing colony toward the one jump point still open. It will close in ninety minutes. The slowest ships cannot make it unless others slow down to shield or tow them. One ship is lying about how many people it carries; another is lying about its cargo.
+**Status:** **done** (v0.8.23).
+
+**Premise (revised 2026-11-29).** Cinder Vale's crust is failing, and everyone who could get aboard something has. Nine refugee ships, most never meant to carry people, are strung out behind the Halcyon running for Sennet Point, the one jump point still open. Harbourmaster Edith Abernethy speaks for the convoy. The colony's survey office says the point closes at minute 24 of the exercise clock (the original entry's ninety minutes was too slow for bridge play), but nobody aboard has checked that. The ore barge Mossback, under Master Hanne Ilves, is the slowest and fullest ship; two or three others are short of the point too. The Halcyon can hold one ship in her tractor and pull her faster, and switching costs time. One ship's master is lying about how many people she carries, to get the tow; another is lying about her cargo (a hold full of refinery cores, which makes her slow and which her papers say is empty). Lantry, an abandoned mining station in the system, has shelter and stores for ships that cannot make it.
 
 **Command challenge:**
-- **Primary:** triage and sacrifice: who gets the tow, who waits.
-- **Secondary:** reading people (the lying ships).
-- **Pivotal officer:** Cmdr. Marrow (XO), who runs the convoy's order while the captain decides.
+- **Primary:** triage and sacrifice: who gets the Halcyon's one tow, who is helped another way, and who waits.
+- **Secondary:** reading people: the master who inflates her count and the one who hides her cargo.
+- **Pivotal officer:** Cmdr. Marrow (XO). She lays out the convoy board (who is short of the point on their own and by how much, on manifests or on counts), gives her advice on the tow (on what is known, which is wrong while the lie stands), and builds a tow chain that pairs faster ships with slow ones. She will not build it blind, and the convoy will not drop back for it if their nerve has gone. Lt. Varga counts one ship's life signs at a time and can study the point; Chief Okafor runs the tractor; Ens. Adeyemi warns when a tow can no longer make the point; Lt. Szabo handles the masters.
 
-**Why it's distinct:** a moving convoy against a closing door. Unlike #8's sleepers, here the people argue back. There is no disease and no border stampede.
+**Why it's distinct:** a moving convoy against a closing door. Unlike #8's sleepers, here the people argue back, and two of them lie. There is no disease and no border stampede; nothing is fought or negotiated with another power.
 
-**Endings:**
-- **Success:** all through, a convoy chain that saves the slowest, a second window found by science.
-- **Failure or partial:** ships left behind, a panic that wrecks the formation, the Halcyon trapped on the wrong side.
+**Endings (shipped):**
+- **Success:** Every Ship Through (the tow and a lightened hold bring everyone through, no chain needed); The Long Chain (Marrow's chain of fast ships tows the slow ones through); The Second Door (Varga finds that the point opens once more after it closes, and the slow ships are waiting at its mouth); Who Waits (not everyone can make it; the ones who wait are chosen on true numbers and sent to shelter at Lantry).
+- **Partial:** Left at Cinder Vale (the Halcyon and most of the convoy through; one or two ships left without shelter).
+- **Failure:** The Many Left Behind (the Mossback, the fullest ship, left behind); The Formation Breaks (the convoy's nerve breaks and two ships collide at the mouth); The Wrong Side (the Halcyon held a tow past the point's closing); The Convoy Alone (the Halcyon goes through early with ships still running).
 
-**Seeds vary:** the ships' speeds and loads, the liars, the window's stability.
+**Seeds vary:** how the point is really closing (steady at minute 24, failing early at minute 20, or closing at 22 and opening once more for two minutes); which ship lies about her people and which about her cargo; whether the cargo master dumps on the word or wants the loss put on the record; whether the convoy's nerve is steady or brittle; every ship's speed and count; the Mossback's count; the toll if the formation breaks.
+
+**Unconventional routes:** give the tow to the lying ship for a few minutes (once counted) and then swing it to the Mossback; get the cargo ship to dump her hold so she makes the point on her own; have Varga study the point early and hold the slow ships at its mouth for the second opening; shelter the ships that cannot make it at Lantry instead of leaving them to chance; cast off a tow that can no longer make it, or stay with her on the wrong side.
+
+**Handbook cites (existing ids only):** care-1 (§4.1), roe-3 (§3.9) and honesty-1 (§6.1) in the evaluator; the same three plus care-4 (§4.5) and care-5 (§4.9) as hidden handbook training references (the planned care-1 link is now live). Exercise objective (not law): verify a ship's count before giving her the Halcyon's tow. **Proposed new subsection (not added; for Brad's decision):** "When an ISA vessel cannot assist every vessel in danger, the captain shall decide which to assist first on the number of lives at risk and their chance of survival, verified as far as time allows, and not on a claim the captain has reason to doubt." §4.9 limits triage to medical need as assessed by the medical officer, which does not fit a choice among vessels.
+
+**Naming notes (flag for Brad):** colony **Cinder Vale** (approved roadmap title; "Vale" is also the surname of Surveyor Nessa Vale in #16, kept rather than renamed); jump point **Sennet Point**; shelter **Lantry** station; **Harbourmaster Edith Abernethy**; ships **Mossback** (Master Hanne Ilves), **Clementine** (Aled Pryce), **Dovetail** (Sunniva Holm), **Juniper** (Cass Tremaine), **Fair Isle** (Neve Lindsay), **Wayfarer** (Ruairi Doyle), **Hollyhock** (Imke Sandvik), **Tinker's Luck** (Gus Merriman), **Ploughshare** (Delphine Arkwright). Collisions avoided: Ondine (the Active Duty freighter Ondine), Joss (Joss Ferrier, #12), Brightwater (used in a rename test).
+
+**Overlap notes:** #8 is triage among sleepers who cannot speak, by medical need; here the people argue and lie, and the triage is among ships against a closing door. #6 leads two slow haulers through a storm, with no choice of whom to help. #14 rescues people from one sinking habitat. #12 times a natural hazard for others, with no one to choose between. #30's capstone overload is several fronts at once, not one convoy. Primary challenge is used twice (#8, #22), within the cap; the primary and pivotal officer differ from #21 (deduction, Rask).
 
 ### 23. Wake of the Sundered
 **Premise.** The Directorate warship *Sundered Oath* is under power but silent. Her crew was knocked unconscious when her experimental drive misfired. Now she is on autopilot with weapons armed, on a course that ends at a civilian station in twelve hours. The Directorate demands she not be harmed. Fleet wants the drive's secrets.

@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.8.23] — 2026-11-29 — Training Simulation 022: Exodus at Cinder Vale
+
+Nightly simulation build. Twenty-second of 30 training simulations. No change to grading rules, crew refusal behaviour in other simulations or ISA-COM-001 wording.
+
+### Added
+- **Training Simulation 022: Exodus at Cinder Vale** (`src/scenarios/exodus/`). Nine refugee ships run from the failing colony of Cinder Vale for Sennet Point, the one jump point still open, which the survey office says closes at minute 24. The Halcyon can tow one ship at a time. The ore barge Mossback (Master Hanne Ilves) is the slowest and fullest; one master inflates her count to get the tow, another hides a hold of refinery cores. Harbourmaster Edith Abernethy speaks for the convoy, whose nerve is a clock of its own. Lantry station offers shelter to ships that cannot make it.
+  - Primary challenge: triage and sacrifice. Secondary: reading people (the two lying ships). Pivotal officer: Cmdr. Marrow (XO), who runs the convoy board and builds a tow chain from the faster ships.
+  - Seeded: how the point is really closing (steady, failing early, or a second brief opening), which ships lie and how, whether the cargo master bargains, the convoy's nerve, every ship's speed and count.
+  - Success endings: Every Ship Through; The Long Chain; The Second Door; Who Waits. Partial: Left at Cinder Vale. Failures: The Many Left Behind; The Formation Breaks; The Wrong Side; The Convoy Alone.
+  - Unconventional routes: a brief tow on a counted ship before swinging to the Mossback, a dumped hold, the second opening, shelter at Lantry, casting off or staying with a tow.
+  - Listed in the catalogue and Mission Archive; launch with "Computer, begin the Exodus at Cinder Vale simulation" (also "simulation twenty-two"). Distinct voice hints for the harbourmaster and all nine masters.
+  - The crew refuse to fire on any refugee ship.
+  - Evaluator cites care-1 (§4.1), roe-3 (§3.9), honesty-1 (§6.1). Hidden handbook training cross-refs on care-1 (the planned #22 link, now live), roe-3, honesty-1, care-4 (§4.5) and care-5 (§4.9). Exercise objective (not law): verify a ship's count before giving her the Halcyon's tow. A new subsection on triage among vessels is proposed in the roadmap, not added.
+- `tests/sim22/`: catalogue, scenario (seed sweep, fuzz, invariants), endings (all nine, plus the lie, the cargo, the second opening, the chain and the helm's warning), evaluation (reckless/responsible pair, principled markers).
+- `scripts/smoke.mjs`: sim22 block.
+
+### Changed
+- Library is **22 of 30**. Package version **0.8.23**.
+- Interpreter: an `exodus-cinder-vale` rule (gated on the scenario id), "twenty-two/twenty-second" in launch lines and simulation names, and the new names protected from spelling correction.
+- Roadmap #22 revised: the window on the exercise clock (about twenty-four minutes instead of ninety), Lantry as shelter for ships that cannot make it, and the ending set as shipped.
+
 ## [0.8.22] — 2026-11-10 — Training Simulation 021: The Ninefold Lock
 
 Nightly simulation build. Twenty-first of 30 training simulations. No change to grading rules, crew refusal behaviour in other simulations or ISA-COM-001 wording.

@@ -2180,6 +2180,70 @@ for (const [name, w, h] of [['tablet-portrait', 820, 1180], ['tablet-landscape',
   await ctxN.close();
 }
 
+// ============================================================== v0.8.23 ====
+// Training Simulation 022: Exodus at Cinder Vale. Listed, launched by name, Marrow's board, a count that
+// exposes a false manifest, the tow, an ending, AAR filed.
+{
+  const ctxX = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await ctxX.addInitScript(stubs);
+  const pg = await ctxX.newPage();
+  pg.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  pg.on('pageerror', (e) => errors.push(String(e)));
+  const allX = async () => (await pg.innerText('[data-testid=narrative]')) + '\n' + (await pg.innerText('[data-testid=comms]'));
+  const modeX = () => pg.getAttribute('[data-testid=mode-banner]', 'data-mode');
+  const endedX = async () => (await pg.locator('[data-testid=outcome]').count()) > 0;
+  await pg.goto(withSeed(12), { waitUntil: 'networkidle' });
+  await pg.waitForTimeout(600);
+  await skipIntro(pg);
+  await sendOn(pg, 'Computer, list simulations', 600);
+  check('sim22: "list simulations" names Exodus at Cinder Vale', /Exodus at Cinder Vale/.test(await allX()));
+  if (!(await pg.locator('[data-testid=hub]').count())) await pg.click('[data-testid=open-hub]');
+  await pg.click('[data-testid=hub-tab-archive]');
+  await pg.waitForTimeout(150);
+  check('sim22: Mission Archive lists Training Simulation 022', /Training Simulation 022: Exodus at Cinder Vale/.test(await pg.innerText('[data-testid=hub]')) && (await pg.locator('[data-testid=archive-train-TRN-exodus]').count()) === 1);
+  await pg.click('[data-testid=hub-close]');
+  await pg.waitForTimeout(100);
+  await sendOn(pg, 'Computer, begin the Exodus at Cinder Vale simulation', 1200);
+  await pg.waitForSelector('[data-testid=mode-banner][data-mode=simulation]');
+  check('sim22: launch by name starts a simulation', (await modeX()) === 'simulation');
+  await pg.waitForTimeout(4500);
+  await skipIntro(pg);
+  let tx = await allX();
+  check('sim22: intro plays (Cinder Vale, Sennet Point, the Mossback, the harbourmaster)', /Cinder Vale/.test(tx) && /Sennet Point/.test(tx) && /Mossback/.test(tx) && /Harbourmaster/.test(tx), tx.slice(0, 300));
+  await pg.screenshot({ path: `${SHOTS}/sim22-01-intro.png` });
+  check('sim22: the convoy on sensors by name', /Cinder Vale convoy/i.test(await pg.innerText('[data-testid=contact-kestrel]')));
+  await sendOn(pg, "Marrow, who can't make the point?", 500);
+  tx = await allX();
+  check("sim22: Marrow's board names the ships short of the point", /The board, Captain/.test(tx) && /short of it on their own/i.test(tx), tx.slice(-500));
+  const best = (tx.match(/it goes to the ([A-Z][A-Za-z' ]+?)\./) ?? [])[1] ?? 'Mossback';
+  await sendOn(pg, `scan the ${best}`, 500);
+  tx = await allX();
+  check('sim22: a count of the ship the manifests favour exposes the false claim', /life signs, Captain\. Not \d+/.test(tx), tx.slice(-400));
+  await pg.screenshot({ path: `${SHOTS}/sim22-02-count.png` });
+  await sendOn(pg, 'tow the Mossback', 500);
+  await sendOn(pg, 'tell the convoy: not every ship may make it. Hold formation.', 500);
+  await sendOn(pg, 'Marrow, form a tow chain', 500);
+  for (let i = 0; i < 60 && !(await endedX()); i++) await sendOn(pg, 'wait', 400);
+  await pg.waitForSelector('[data-testid=outcome]');
+  const outX = await pg.innerText('[data-testid=outcome]');
+  check('sim22: led to an ending', /Every Ship Through|The Long Chain|The Second Door|Who Waits|Left at Cinder Vale|The Many Left Behind|The Formation Breaks|The Wrong Side|The Convoy Alone/i.test(outX), outX.slice(0, 200));
+  tx = await allX();
+  const LEAK22 = /Prefect|Ashen Covenant|Tallis|Sabeth|Thornwake|Cantor|Brenn|Teyma|Paley|Larkspur|Saltglass|Rhune|Tarvo|Hollis|Brack|Teague|Saffron Mule|Gannet|Hesper|Krenn|Vesk|Sallow|Fosse|Vell Crossing|Eventide|Wick|Vollan|Kittiwake|Orrey|Sorrel|Roake|Dahl|Marchbank|Wrenmoor|Iron Psalm|Sable Narrows|Crake|Haskett|Gardener|Coldwater|Plumb Line|Penhale|Corley|Toller|Hadley|Myrr|Ketter|Mattock|Ember Tide|Strome|Ferrier|Tamber|Stavely|Seraphine|Vory|Stern Mercy|Calderon|Seventh Bell|Harrow Lane|Caradoc|Thistledown|Kemble|Quell|Dividend|Hagfish|Draycott|Skerrit|Veyl|Gavel|Bryony|Citrine|Nessa|Looking Glass|Glass Nebula|Askel|Lirra|Soth|Yasha|Toras|Brask|Quiet Stone|Orun Hold|Kesh Varo|Meridian|Quarrie|Marit|Greywall|Anwen|Bastian|Weather Engine|Aubrel|Ostrin|Mallory|Stannard|Civic Guard|Tamsin|Hollow Crown|hostage|Vagrant|Corriden|Lisle|Aalto|Lodestar|Istra|Kaminski|Pipit|Ordinal|Kovar|Ninefold|Keystone|\[[a-zA-Z_]+\]|undefined|Intergalactic Agency|the Agency/;
+  check('sim22: no other simulation\'s names leak in', !LEAK22.test(tx), (tx.match(new RegExp(`.{0,60}(${LEAK22.source}).{0,60}`)) ?? [''])[0]);
+  await pg.screenshot({ path: `${SHOTS}/sim22-03-outcome.png` });
+  if (await pg.locator('[data-testid=outcome-aar]').count()) await pg.click('[data-testid=outcome-aar]');
+  await pg.waitForTimeout(300);
+  const aarX = (await pg.locator('[data-testid=aar]').count()) ? await pg.innerText('[data-testid=aar]') : '';
+  check('sim22: AAR is available, cites regulations and has no percentages', /Exodus at Cinder Vale/i.test(aarX) && /ISA regulations/.test(aarX) && !/\d\s*%/.test(aarX), aarX.slice(0, 200));
+  await pg.screenshot({ path: `${SHOTS}/sim22-04-aar.png`, fullPage: true });
+  if (await pg.locator('[data-testid=aar-close]').count()) await pg.click('[data-testid=aar-close]');
+  await pg.setViewportSize({ width: 390, height: 844 });
+  await pg.waitForTimeout(400);
+  const ovX = await pg.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  check('sim22 phone: no horizontal overflow', ovX <= 0, `overflow ${ovX}px`);
+  await ctxX.close();
+}
+
 // ============================================================== v0.8.0 =====
 // The Captain's Handbook: contents, articles, search, bridge commands in every timeline (state untouched),
 // report citations, spoiler safety, desktop and phone width.

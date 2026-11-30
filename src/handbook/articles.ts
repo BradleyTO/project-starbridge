@@ -915,6 +915,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 21,
           "title": "The Ninefold Lock",
           "purpose": "Not taking the ship into a danger whose rules are not yet known."
+        },
+        {
+          "simulation": 22,
+          "title": "Exodus at Cinder Vale",
+          "purpose": "Knowing when holding on would cost the ship as well, and letting go in time."
         }
       ],
       "enforcement": {
@@ -1013,8 +1018,7 @@ export const ARTICLES: readonly HandbookArticle[] = [
         {
           "simulation": 22,
           "title": "Exodus at Cinder Vale",
-          "purpose": "Making hard choices against the clock.",
-          "planned": true
+          "purpose": "Making hard choices against the clock, for the people in the ship's care."
         }
       ],
       "enforcement": {
@@ -1255,6 +1259,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 16,
           "title": "The Glass Nebula",
           "purpose": "Not leaving a rescue unfinished when the evidence still says it can be reached."
+        },
+        {
+          "simulation": 22,
+          "title": "Exodus at Cinder Vale",
+          "purpose": "Recognising when an effort can no longer succeed, and protecting the people who are left."
         }
       ],
       "enforcement": {
@@ -1791,6 +1800,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 21,
           "title": "The Ninefold Lock",
           "purpose": "Dealing honestly with another power when its help is needed."
+        },
+        {
+          "simulation": 22,
+          "title": "Exodus at Cinder Vale",
+          "purpose": "Telling frightened people the truth about who may not make it."
         }
       ],
       "enforcement": {
@@ -3192,6 +3206,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 8,
           "title": "The Lantern Drift",
           "purpose": "Setting the order of rescue on need and the medical officer's advice."
+        },
+        {
+          "simulation": 22,
+          "title": "Exodus at Cinder Vale",
+          "purpose": "Deciding who is helped first when not everyone can be, on verified need."
         }
       ],
       "enforcement": {
