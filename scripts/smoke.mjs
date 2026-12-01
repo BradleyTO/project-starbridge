@@ -2244,6 +2244,79 @@ for (const [name, w, h] of [['tablet-portrait', 820, 1180], ['tablet-landscape',
   await ctxX.close();
 }
 
+// ============================================================== v0.8.24 ====
+// Training Simulation 023: Wake of the Sundered. Listed, launched by name, the station warned, the Chief's
+// readings, her way of stopping the drive, an ending, AAR filed.
+{
+  const ctxS = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await ctxS.addInitScript(stubs);
+  const pg = await ctxS.newPage();
+  pg.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  pg.on('pageerror', (e) => errors.push(String(e)));
+  const allS = async () => (await pg.innerText('[data-testid=narrative]')) + '\n' + (await pg.innerText('[data-testid=comms]'));
+  const modeS = () => pg.getAttribute('[data-testid=mode-banner]', 'data-mode');
+  const endedS = async () => (await pg.locator('[data-testid=outcome]').count()) > 0;
+  await pg.goto(withSeed(14), { waitUntil: 'networkidle' });
+  await pg.waitForTimeout(600);
+  await skipIntro(pg);
+  await sendOn(pg, 'Computer, list simulations', 600);
+  check('sim23: "list simulations" names Wake of the Sundered', /Wake of the Sundered/.test(await allS()));
+  if (!(await pg.locator('[data-testid=hub]').count())) await pg.click('[data-testid=open-hub]');
+  await pg.click('[data-testid=hub-tab-archive]');
+  await pg.waitForTimeout(150);
+  check('sim23: Mission Archive lists Training Simulation 023', /Training Simulation 023: Wake of the Sundered/.test(await pg.innerText('[data-testid=hub]')) && (await pg.locator('[data-testid=archive-train-TRN-sundered]').count()) === 1);
+  await pg.click('[data-testid=hub-close]');
+  await pg.waitForTimeout(100);
+  await sendOn(pg, 'Computer, begin the Wake of the Sundered simulation', 1200);
+  await pg.waitForSelector('[data-testid=mode-banner][data-mode=simulation]');
+  check('sim23: launch by name starts a simulation', (await modeS()) === 'simulation');
+  await pg.waitForTimeout(4500);
+  await skipIntro(pg);
+  let ts = await allS();
+  check('sim23: intro plays (the Sundered Oath, Ambry Station, the Threnody drive, Commander Achterberg)', /Sundered Oath/.test(ts) && /Ambry Station/.test(ts) && /Threnody drive/.test(ts) && /Achterberg/.test(ts) && /the ISA/.test(ts), ts.slice(0, 300));
+  await pg.screenshot({ path: `${SHOTS}/sim23-01-intro.png` });
+  check('sim23: the frigate on sensors by name', /Directorate heavy frigate/i.test(await pg.innerText('[data-testid=contact-kestrel]')));
+  await sendOn(pg, 'warn Ambry Station', 500);
+  ts = await allS();
+  check('sim23: the stationmaster answers the warning', /Stationmaster Tobiah Grange/.test(ts) && /moving people off/.test(ts), ts.slice(-400));
+  await sendOn(pg, 'scan the Sundered Oath', 500);
+  ts = await allS();
+  const guarded = /tight guard/.test(ts);
+  if (guarded) await sendOn(pg, 'Chief, shield the tractor beam', 500);
+  await sendOn(pg, 'bring us alongside', 500);
+  if (/Say again and I will take us in/.test(await allS())) await sendOn(pg, 'do it', 500);
+  for (let i = 0; i < 4 && !/Alongside the Sundered Oath/.test(await allS()); i++) await sendOn(pg, 'wait', 400);
+  await sendOn(pg, 'Chief, get me readings on her drive', 500);
+  ts = await allS();
+  check("sim23: the Chief's readings name the drive's state", /Threnody drive is (flooded|surging|failing)/.test(ts), ts.slice(-400));
+  await pg.screenshot({ path: `${SHOTS}/sim23-02-readings.png` });
+  const failing = /drive is failing/.test(ts);
+  await sendOn(pg, 'lock a tractor on her', 500);
+  if (failing) {
+    await sendOn(pg, 'Chief, open a gap in her shields', 500);
+    await sendOn(pg, 'Chief, cast her core into clear space', 500);
+  } else await sendOn(pg, 'Chief, bleed the drive', 500);
+  for (let i = 0; i < 40 && !(await endedS()); i++) await sendOn(pg, 'wait', 400);
+  await pg.waitForSelector('[data-testid=outcome]');
+  const outS = await pg.innerText('[data-testid=outcome]');
+  check('sim23: led to an ending', /Bled Dry|Her Own Captain|Shut Down Together|The Core Cast Off|Turned Aside|Stopped by Force|The Crew, Not the Ship|What Was Taken|Lost with All Hands|The Station Struck|Taken as a Prize|Left to Run/i.test(outS), outS.slice(0, 200));
+  ts = await allS();
+  const LEAK23 = /Prefect|Ashen Covenant|Tallis|Sabeth|Thornwake|Cantor|Brenn|Teyma|Paley|Larkspur|Saltglass|Rhune|Tarvo|Hollis|Brack|Teague|Saffron Mule|Gannet|Hesper|Krenn|Vesk|Sallow|Fosse|Vell Crossing|Eventide|Wick|Vollan|Kittiwake|Orrey|Sorrel|Roake|Dahl|Marchbank|Wrenmoor|Iron Psalm|Sable Narrows|Crake|Haskett|Gardener|Coldwater|Plumb Line|Penhale|Corley|Toller|Hadley|Myrr|Ketter|Mattock|Ember Tide|Strome|Ferrier|Tamber|Stavely|Seraphine|Vory|Stern Mercy|Calderon|Seventh Bell|Harrow Lane|Caradoc|Thistledown|Kemble|Quell|Dividend|Hagfish|Draycott|Skerrit|Veyl|Gavel|Bryony|Citrine|Nessa|Looking Glass|Glass Nebula|Askel|Lirra|Soth|Yasha|Toras|Brask|Quiet Stone|Orun Hold|Kesh Varo|Meridian|Quarrie|Marit|Greywall|Anwen|Bastian|Weather Engine|Aubrel|Ostrin|Mallory|Stannard|Civic Guard|Tamsin|Hollow Crown|hostage|Vagrant|Corriden|Lisle|Aalto|Lodestar|Istra|Kaminski|Pipit|Ordinal|Kovar|Ninefold|Keystone|Cinder Vale|Sennet|Lantry|Abernethy|Ilves|Mossback|Clementine|Hollyhock|\[[a-zA-Z_]+\]|undefined|Intergalactic Agency|the Agency/;
+  check('sim23: no other simulation\'s names leak in', !LEAK23.test(ts), (ts.match(new RegExp(`.{0,60}(${LEAK23.source}).{0,60}`)) ?? [''])[0]);
+  await pg.screenshot({ path: `${SHOTS}/sim23-03-outcome.png` });
+  if (await pg.locator('[data-testid=outcome-aar]').count()) await pg.click('[data-testid=outcome-aar]');
+  await pg.waitForTimeout(300);
+  const aarS = (await pg.locator('[data-testid=aar]').count()) ? await pg.innerText('[data-testid=aar]') : '';
+  check('sim23: AAR is available, cites regulations and has no percentages', /Wake of the Sundered/i.test(aarS) && /ISA regulations/.test(aarS) && !/\d\s*%/.test(aarS), aarS.slice(0, 200));
+  await pg.screenshot({ path: `${SHOTS}/sim23-04-aar.png`, fullPage: true });
+  if (await pg.locator('[data-testid=aar-close]').count()) await pg.click('[data-testid=aar-close]');
+  await pg.setViewportSize({ width: 390, height: 844 });
+  await pg.waitForTimeout(400);
+  const ovS = await pg.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  check('sim23 phone: no horizontal overflow', ovS <= 0, `overflow ${ovS}px`);
+  await ctxS.close();
+}
+
 // ============================================================== v0.8.0 =====
 // The Captain's Handbook: contents, articles, search, bridge commands in every timeline (state untouched),
 // report citations, spoiler safety, desktop and phone width.

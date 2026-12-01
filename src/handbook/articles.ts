@@ -222,6 +222,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 21,
           "title": "The Ninefold Lock",
           "purpose": "Reasoning from the evidence available at the time, not from a hunch."
+        },
+        {
+          "simulation": 23,
+          "title": "Wake of the Sundered",
+          "purpose": "Being judged on what was known at the time, not on how the run turned out."
         }
       ],
       "enforcement": {
@@ -619,6 +624,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 21,
           "title": "The Ninefold Lock",
           "purpose": "Keeping force in reserve while understanding is still possible."
+        },
+        {
+          "simulation": 23,
+          "title": "Wake of the Sundered",
+          "purpose": "Exhausting the peaceful ways of stopping a ship before firing on the people aboard her."
         }
       ],
       "enforcement": {
@@ -920,6 +930,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 22,
           "title": "Exodus at Cinder Vale",
           "purpose": "Knowing when holding on would cost the ship as well, and letting go in time."
+        },
+        {
+          "simulation": 23,
+          "title": "Wake of the Sundered",
+          "purpose": "Finding out what an unknown danger is before acting on it, and not holding the ship under fire longer than needed."
         }
       ],
       "enforcement": {
@@ -1019,6 +1034,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 22,
           "title": "Exodus at Cinder Vale",
           "purpose": "Making hard choices against the clock, for the people in the ship's care."
+        },
+        {
+          "simulation": 23,
+          "title": "Wake of the Sundered",
+          "purpose": "Warning the civilians in a danger's path while there is still time to move them."
         }
       ],
       "enforcement": {
@@ -1118,6 +1138,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 21,
           "title": "The Ninefold Lock",
           "purpose": "Understanding a hazard before sending anyone into it."
+        },
+        {
+          "simulation": 23,
+          "title": "Wake of the Sundered",
+          "purpose": "Not sending a team into a hazard that has not been contained."
         }
       ],
       "enforcement": {
@@ -1624,6 +1649,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "purpose": "Recognising when an order crosses a legal line."
         },
         {
+          "simulation": 23,
+          "title": "Wake of the Sundered",
+          "purpose": "Refusing a directive, through the proper channel and with a reason, when carrying it out would breach the Code."
+        },
+        {
           "simulation": 27,
           "title": "Red Harvest",
           "purpose": "Balancing an order against the people it affects.",
@@ -1696,6 +1726,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 11,
           "title": "Coldwater",
           "purpose": "Leading a crew whose trust has been shaken."
+        },
+        {
+          "simulation": 23,
+          "title": "Wake of the Sundered",
+          "purpose": "Voicing a concern about an order before deciding, and refusing one that would break the Code."
         }
       ],
       "enforcement": {
@@ -1805,6 +1840,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 22,
           "title": "Exodus at Cinder Vale",
           "purpose": "Telling frightened people the truth about who may not make it."
+        },
+        {
+          "simulation": 23,
+          "title": "Wake of the Sundered",
+          "purpose": "Keeping a commitment made to another power when it would be easier to break it."
         }
       ],
       "enforcement": {
@@ -3154,6 +3194,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 12,
           "title": "Ember Tide",
           "purpose": "Making sure every vessel nearby knows what is coming."
+        },
+        {
+          "simulation": 23,
+          "title": "Wake of the Sundered",
+          "purpose": "Warning those in the path of a hazard as soon as it is known."
         }
       ],
       "enforcement": {
@@ -3262,6 +3307,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 8,
           "title": "The Lantern Drift",
           "purpose": "Putting the people aboard before any claim on the ship."
+        },
+        {
+          "simulation": 23,
+          "title": "Wake of the Sundered",
+          "purpose": "Remembering that a ship with living people aboard is not a prize."
         }
       ],
       "enforcement": {

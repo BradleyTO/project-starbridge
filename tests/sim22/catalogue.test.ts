@@ -38,7 +38,7 @@ describe('catalogue and registry', () => {
     expect(scenarioFor('exodus-cinder-vale')).toBe(G);
     expect(G.title).toBe(x.title);
     expect(TRAINING_SCENARIOS['exodus-cinder-vale']).toBe(G);
-    expect(SIMULATIONS.length).toBe(22);
+    expect(SIMULATIONS.length).toBeGreaterThanOrEqual(22);
   });
 
   it('names resolve to the right simulation, and older names are unchanged', () => {

@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.8.24] — 2026-11-30 — Training Simulation 023: Wake of the Sundered
+
+Nightly simulation build. Twenty-third of 30 training simulations. No change to grading rules, crew refusal behaviour in other simulations or ISA-COM-001 wording.
+
+### Added
+- **Training Simulation 023: Wake of the Sundered** (`src/scenarios/sundered/`). The Directorate heavy frigate Sundered Oath misfired her experimental Threnody drive on a trial run; a field off the drive put her crew down at their stations, and her autopilot has her running, shields up and guns armed, straight for Ambry Station (Stationmaster Tobiah Grange), a civilian transit station, at minute 20, 22 or 24. Engineer-Commander Liesl Achterberg follows in the unarmed tender Gilded Vow and can give the Halcyon the frigate's command codes; Captain Kasimir Ebner is down on her bridge. Fleet Engineering's directive: tow her into ISA space and copy her drive logs.
+  - Primary challenge: the engineer improvising. Secondary: ethics under orders (Fleet's directive). Pivotal officer: Chief Okafor (Engineering), whose readings decide whether the drive takes a straight bleed, a phased bleed, or no bleed at all and a core cast into clear space; she can also sheathe the tractor beam against her point-defence, open a gap in her shields through the coupling, and push her off her line.
+  - Seeded: the drive's state (flooded, surging, failing), her point-defence (steady or a tight guard), the engineer's temper (candid, proud, wary), the tender's arrival, the impact minute, her crew, the station's population, when Fleet's directive arrives, the toll of shooting out her drive, and how long Dr. Osei needs to revive her captain.
+  - Success endings: Bled Dry; Her Own Captain; Shut Down Together; The Core Cast Off. Partial: Turned Aside; Stopped by Force; The Crew, Not the Ship; What Was Taken. Failures: Lost with All Hands; The Station Struck; Taken as a Prize; Left to Run.
+  - Unconventional routes: her own codes to stand her guns down, pushing her off her line first, lifting her bridge crew so her own captain can stop her, lifting everyone off a failing ship, a joint shutdown with her own engineers.
+  - Listed in the catalogue and Mission Archive; launch with "Computer, begin the Wake of the Sundered simulation" (also "simulation twenty-three"). Distinct voice hints for Commander Achterberg, Captain Ebner and Stationmaster Grange.
+  - The crew refuse to fire on the unarmed tender or into a hull full of people (engines only, after a warning), and the Chief refuses to bring a failing core aboard; each is explained on "why?".
+  - Evaluator cites roe-2 (§3.1), roe-3 (§3.9), care-1 (§4.1), care-2 (§4.2), honesty-1 (§6.1), reg-7.4 (§5.7). Hidden handbook training cross-refs on those six plus care-6 (§4.10), warn-1 (§4.8), orders-1 (§5.8–5.10) and cmd-4 (§1.4). Exercise objectives (not law): warn Ambry Station as soon as the danger is known; take nothing from the Sundered Oath that the rescue does not need. A new subsection on taking or copying another power's equipment or data while rendering assistance is proposed in the roadmap, not added.
+- `tests/sim23/`: catalogue, scenario (seed sweep, fuzz, invariants, orders and refusals), endings (all twelve, plus the bleed, the point of no return, the core, the directive, the warning and her captain), evaluation (reckless/responsible pair, principled markers).
+- `scripts/smoke.mjs`: sim23 block.
+
+### Changed
+- Library is **23 of 30**. Package version **0.8.24**.
+- Interpreter: a `wake-of-the-sundered` rule (gated on the scenario id), "twenty-three/twenty-third" in launch lines and simulation names, the new names protected from spelling correction, and (in this simulation only) a reply to Fleet's directive and its "because …" reason kept with the scenario, as in The Seventh Bell.
+- `tests/sim22/catalogue.test.ts`: the library-size check now allows later simulations.
+- Roadmap #23 revised: the run on the exercise clock (minute 20 to 24 instead of twelve hours), the tender and her engineer as the Directorate's part instead of a demand, and the ending set as shipped.
+
 ## [0.8.23] — 2026-11-29 — Training Simulation 022: Exodus at Cinder Vale
 
 Nightly simulation build. Twenty-second of 30 training simulations. No change to grading rules, crew refusal behaviour in other simulations or ISA-COM-001 wording.
