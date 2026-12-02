@@ -23,11 +23,12 @@ import { gravityScenario } from './gravity';
 import { ninefoldScenario } from './ninefold';
 import { exodusScenario } from './exodus';
 import { sunderedScenario } from './sundered';
+import { honourScenario } from './honour';
 import { bridgeScenario } from './bridge';
 import { SIMULATIONS } from './catalogue';
 
 /** Training simulations by scenario id (one module per catalogue entry that has been built). */
-export const TRAINING_SCENARIOS: Record<string, ScenarioModule> = { [kestrelScenario.id]: kestrelScenario, [tallisScenario.id]: tallisScenario, [quietScenario.id]: quietScenario, [reactorScenario.id]: reactorScenario, [saltglassScenario.id]: saltglassScenario, [ionScenario.id]: ionScenario, [ledgerScenario.id]: ledgerScenario, [lanternScenario.id]: lanternScenario, [picketScenario.id]: picketScenario, [gardenerScenario.id]: gardenerScenario, [coldwaterScenario.id]: coldwaterScenario, [emberScenario.id]: emberScenario, [seventhBellScenario.id]: seventhBellScenario, [starfallScenario.id]: starfallScenario, [corsairsScenario.id]: corsairsScenario, [glassScenario.id]: glassScenario, [tribunalScenario.id]: tribunalScenario, [weatherScenario.id]: weatherScenario, [hollowScenario.id]: hollowScenario, [gravityScenario.id]: gravityScenario, [ninefoldScenario.id]: ninefoldScenario, [exodusScenario.id]: exodusScenario, [sunderedScenario.id]: sunderedScenario };
+export const TRAINING_SCENARIOS: Record<string, ScenarioModule> = { [kestrelScenario.id]: kestrelScenario, [tallisScenario.id]: tallisScenario, [quietScenario.id]: quietScenario, [reactorScenario.id]: reactorScenario, [saltglassScenario.id]: saltglassScenario, [ionScenario.id]: ionScenario, [ledgerScenario.id]: ledgerScenario, [lanternScenario.id]: lanternScenario, [picketScenario.id]: picketScenario, [gardenerScenario.id]: gardenerScenario, [coldwaterScenario.id]: coldwaterScenario, [emberScenario.id]: emberScenario, [seventhBellScenario.id]: seventhBellScenario, [starfallScenario.id]: starfallScenario, [corsairsScenario.id]: corsairsScenario, [glassScenario.id]: glassScenario, [tribunalScenario.id]: tribunalScenario, [weatherScenario.id]: weatherScenario, [hollowScenario.id]: hollowScenario, [gravityScenario.id]: gravityScenario, [ninefoldScenario.id]: ninefoldScenario, [exodusScenario.id]: exodusScenario, [sunderedScenario.id]: sunderedScenario, [honourScenario.id]: honourScenario };
 
 export const SCENARIOS: Record<string, ScenarioModule> = { ...TRAINING_SCENARIOS, [bridgeScenario.id]: bridgeScenario };
 

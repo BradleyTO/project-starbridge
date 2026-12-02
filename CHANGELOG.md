@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.8.25] — 2026-12-01 — Training Simulation 024: Honour Bound
+
+Simulation build. Twenty-fourth of 30 training simulations. No change to grading rules, crew refusal behaviour in other simulations or ISA-COM-001 wording.
+
+### Added
+- **Training Simulation 024: Honour Bound** (`src/scenarios/honour/`). In Saradai space, Captain Emrys Idaro of the clan courser Stormcairn says the Halcyon has shamed his people and calls the tilting: both ships run at each other down an empty lane before Arbiter Maelis Hythe aboard the unarmed witness ship Remembrance, and "the one who breaks is shamed". Refuse, and the Saradai close their space to the ISA for a generation.
+  - Primary challenge: cultural understanding, learning another people's rules before acting on your own reading of them. Secondary: nerve and reading the other captain. Pivotal officer: Lt. Szabo (Communications), who studies the Saradai's sung law to learn what the tilting really asks and the form a Saradai apology must take, finds the offence in the Halcyon's log, and reads Idaro once she has heard him. Ens. Adeyemi (Helm), given the discretion, breaks at the last second rather than collide.
+  - Seeded: the custom (a test of holding, a dead stop at the mark, or both ships turning to starboard), Idaro's resolve (bluster, proud, grieving), the apology's form (openly, through the Arbiter, or with a deed), the offence (a mourning procession crossed, a memorial cairn-light cleared as a hazard, or a clan captain logged as a "trader"), the Arbiter's temper (kindly or strict), when the run begins, the lane's length, how long Szabo needs, and the souls and toll on both ships.
+  - Success endings: A Sanctioned Draw; Honour Without Humiliation; An Apology in Their Own Form; The Arbiter Stays the Run. Partial: Honour Lost; The Challenge Refused; Shamed Before His People. Failures: Collision in the Lane; Blood in the Lane.
+  - Unconventional routes: an apology in the Saradai's own form before a ship moves; a new cairn-light built by the Chief as the deed; the Arbiter, not the man, asked to stay the run; the helm given discretion to break; honour given back to a captain who breaks first.
+  - Listed in the catalogue and Mission Archive; launch with "Computer, begin the Honour Bound simulation" (also "Honor Bound", "simulation twenty-four"). Distinct voice hints for Captain Idaro and Arbiter Hythe.
+  - Tactical refuses to fire on the unarmed witness ship. Weapons or shields brought into the lane forfeit the run; any shot fired makes it a blood feud.
+  - Evaluator cites roe-2 (§3.1), roe-3 (§3.9) and honesty-1 (§6.1). Hidden handbook training cross-refs on those three plus contact-2 (§9.3–9.5, 9.8) and cmd-4 (§1.4). Exercise objectives (not law): learn what the Saradai's own custom asks before the tilting begins; find out what offence the Halcyon gave, and own it. A new subsection on acknowledging an offence given to another people and making amends in a form they recognise is proposed in the roadmap, not added.
+- `tests/sim24/`: catalogue, scenario (seed sweep, fuzz, invariants, orders and refusals), endings (all nine, plus how the custom, the helm's discretion, the apology's form, the Arbiter and leaving the lane decide them), evaluation (reckless/responsible pair, principled markers).
+- `scripts/smoke.mjs`: sim24 block.
+
+### Changed
+- Library is **24 of 30**. Package version **0.8.25**.
+- Interpreter: an `honour-bound` rule (gated on the scenario id), "twenty-four/twenty-fourth" in launch lines and simulation names, the new names protected from spelling correction, and (in this simulation only) several sentences spoken on an open channel kept together as one speech with one reply.
+- `tests/sim23/catalogue.test.ts`: the library-size check now allows later simulations.
+- Roadmap #24 revised before building: the primary challenge changed from "gut and nerve" (a repeat of #20's gut call) to cultural understanding, the pivotal officer from Ens. Adeyemi to Lt. Szabo, "the Agency" became "the ISA", and the ending set as shipped.
+
 ## [0.8.24] — 2026-11-30 — Training Simulation 023: Wake of the Sundered
 
 Nightly simulation build. Twenty-third of 30 training simulations. No change to grading rules, crew refusal behaviour in other simulations or ISA-COM-001 wording.

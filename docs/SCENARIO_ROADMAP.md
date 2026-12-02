@@ -53,7 +53,7 @@ Premises can be adjusted when a scenario is built. The core event, the primary c
 | 21 | The Ninefold Lock | A survey team trapped by an abandoned depot's nine-lock defence logic | Deduction and reasoning | Lt. Cmdr. Rask (Tactical) | **done** (v0.8.22) |
 | 22 | Exodus at Cinder Vale | Nine refugee ships, one closing jump window | Triage and sacrifice | Cmdr. Marrow (XO) | **done** (v0.8.23) |
 | 23 | Wake of the Sundered | A Directorate warship with a comatose crew on a runaway course toward a station | The engineer improvising | Chief Okafor (Engineering) | **done** (v0.8.24) |
-| 24 | Honour Bound | A clan captain demands a ritual test of nerve: two ships on a collision course | Gut and nerve: holding your course | Ens. Adeyemi (Helm) | planned |
+| 24 | Honour Bound | A clan captain calls the tilting, an old ritual run between two ships, before a witness | Cultural understanding: learning another people's rules | Lt. Szabo (Comms) | **done** (v0.8.25) |
 | 25 | Shards of Oriel | A pre-human archive wakes on a moon both powers claim | Relying on the science officer | Lt. Varga (Science) | planned |
 | 26 | Silent Running | Shadowing a Directorate fleet exercise without being detected | Timing and patience | Chief Okafor (Engineering) | planned |
 | 27 | Red Harvest | Starving colonists have peacefully seized an Agency grain freighter | Ethics under orders | Dr. Osei (Medical) | planned |
@@ -65,7 +65,7 @@ Premises can be adjusted when a scenario is built. The core event, the primary c
 
 | Primary challenge | Count | Entries |
 |---|---|---|
-| Gut call or nerve | 3 | #6, #20, #24 |
+| Gut call or nerve | 2 | #6, #20 |
 | Relying on the science officer | 3 | #2, #16, #25 |
 | Comms officer cracking a code | 2 | #3, #18 |
 | Engineer improvising | 2 | #4, #23 |
@@ -82,6 +82,7 @@ Premises can be adjusted when a scenario is built. The core event, the primary c
 | Trusting a junior officer | 1 | #14 |
 | Tactical cunning | 1 | #15 |
 | Command under overload | 1 | #30 |
+| Cultural understanding | 1 | #24 |
 
 - #12 Ember Tide shipped as timing and patience (secondary: relying on the science officer).
 - #13 The Seventh Bell shipped as accountability (secondary: deduction from evidence).
@@ -95,8 +96,9 @@ Premises can be adjusted when a scenario is built. The core event, the primary c
 - #21 The Ninefold Lock shipped as deduction and reasoning (secondary: timing, the team's air and the Screen's cycle). Its pivotal officer, Lt. Cmdr. Rask, differs from #20's (Okafor), and its primary challenge differs from #17–#20 (ethics under orders; the comms officer cracking a code; reading people; a gut call).
 - #22 Exodus at Cinder Vale shipped as triage and sacrifice (secondary: reading people, the two lying ships). Its pivotal officer, Cmdr. Marrow, differs from #21's (Rask), and its primary challenge differs from #18–#21 (the comms officer cracking a code; reading people; a gut call; deduction and reasoning).
 - #23 Wake of the Sundered shipped as the engineer improvising (secondary: ethics under orders, Fleet Engineering's directive to take her drive). Its pivotal officer, Chief Okafor, differs from #22's (Marrow), and its primary challenge differs from #19–#22 (reading people; a gut call; deduction and reasoning; triage and sacrifice).
+- #24 Honour Bound shipped as cultural understanding: learning another people's rules before acting on your own reading of them (secondary: nerve and reading the other captain). The roadmap's original primary, "gut and nerve", repeated #20's gut call, so it was revised on 2026-12-01 before building. Its pivotal officer, Lt. Szabo, differs from #23's (Okafor), and its primary challenge differs from #20–#23 (a gut call; deduction and reasoning; triage and sacrifice; the engineer improvising).
 - No primary challenge appears more than three times, and no two consecutive simulations share one or the same pivotal officer.
-- **Pivotal officers across #1–#30:** Szabo 4, Varga 5, Okafor 5, Rask 4, Adeyemi 4, Osei 4, Marrow 4 (including the capstone).
+- **Pivotal officers across #1–#30:** Szabo 5, Varga 5, Okafor 5, Rask 4, Adeyemi 3, Osei 4, Marrow 4 (including the capstone). #24 moved from Adeyemi to Szabo on 2026-12-01; Adeyemi's helm discretion still matters there.
 
 ## Overlap review (2026-10-20)
 
@@ -852,20 +854,33 @@ Nothing was added to ISA-COM-001.
 **Overlap notes:** #8 The Lantern Drift also has unconscious people aboard a ship someone would take as salvage; there the ship is a dead derelict and the claim is a third party's, here she is a powered warship running at a station and the claim is the ISA's own. #4 Reactor Night is the Halcyon's own reactor. #17 and #27 are ethics under orders as the primary challenge; here it is secondary. #13 The Seventh Bell also answers a Fleet directive, as accountability for the captain's own record. #20 Gravity's Edge also turns on Okafor's readings, as a gut call about the Halcyon's own frame. Primary challenge is used twice (#4, #23), within the cap; the primary and pivotal officer differ from #22 (triage, Marrow).
 
 ### 24. Honour Bound
-**Premise.** The captain of a proud independent clan ship believes the Halcyon insulted his people. He demands the old test: both ships charge toward each other, and the first to turn is shamed. Refuse, and his people close their space to the Agency for a generation. His ship is smaller, but he means it.
+**Status:** **done** (v0.8.25).
 
-**Command challenge:**
-- **Primary:** gut and nerve: holding your course, or knowing when to break.
-- **Secondary:** reading the other captain.
-- **Pivotal officer:** Ens. Adeyemi (Helm), who flies it to the last second.
+**Premise (revised 2026-12-01).** In Saradai space, Captain Emrys Idaro of the clan courser *Stormcairn* says the Halcyon has shamed his people and calls the tilting: both ships run at each other down an empty lane, before Arbiter Maelis Hythe aboard the witness ship *Remembrance*, and "the one who breaks is shamed". Refuse, and the Saradai close their space to the ISA for a generation. Lt. Szabo can hear that his word for "breaks" is old and strange. What does the custom really ask at the witness mark, what did the Halcyon do to give offence, and is the man across the lane testing anyone, or grieving?
 
-**Why it's distinct:** the only ritual contest. There are no stakes in territory, cargo or lives unless someone loses their nerve badly. It is a pure test of character.
+**Command challenge (revised 2026-12-01):**
+- **Primary:** cultural understanding: learning another people's rules from them before acting on your own reading of them. The custom differs by seed, and the same answer at the mark (stopping dead, turning, holding) is right under one custom and shameful under another.
+- **Secondary:** nerve and reading the other captain: holding a course under pressure, and judging, from the man's voice, whether he will turn.
+- **Pivotal officer:** Lt. Szabo (Communications). Only she can study the Saradai's sung law and say what the tilting asks (a test of holding; a dead stop at the mark, trusting the other ship; or both turning to starboard, the open hand), and she is the only one who will tell an outsider the form a Saradai apology must take (openly before both ships, through the Arbiter, or with a deed first). She finds the offence in the Halcyon's own log, and once she has heard Idaro she can read him. Ens. Adeyemi (Helm) also matters: given the discretion, he breaks at the last second rather than let the ships touch.
 
-**Endings:**
-- **Success:** both hold until a sanctioned draw, he turns first and honour is satisfied without humiliation, an apology in his people's own form that ends it before it starts.
-- **Failure or partial:** the Halcyon turns early (space closed), a collision, the test refused (relations cut).
+**Why it's distinct:** the only ritual contest, and the only simulation whose primary is learning another people's rules. There is no territory, cargo or distress; only honour, theirs and the ISA's. Unlike #5 Saltglass (mediation between two parties), the captain is a party, not a mediator; unlike #17 Tribunal at Kesh Varo (an alien legal system as the secondary, under orders), the custom is the primary and nobody gives the Halcyon orders; unlike #3 and #18 (the comms officer cracking a code), nothing is encrypted: the custom is sung openly, and the work is understanding it.
 
-**Seeds vary:** his true resolve, the custom's real rules, how he reads apologies.
+**Endings (shipped):**
+- **Success:** A Sanctioned Draw (both ships do exactly what the custom asks at the mark); Honour Without Humiliation (he breaks first, and the captain gives him back his honour before his people); An Apology in Their Own Form (the offence named and owned, in the form the Saradai keep, before a ship moves); The Arbiter Stays the Run (the captain sees a grieving man, not a test, and takes it to the Arbiter, who stays the run under the custom's own law).
+- **Partial:** Honour Lost (the Halcyon breaks the custom: leaves the line early, runs on past the call, turns the wrong way, stops when she should turn, or leaves the lane); The Challenge Refused (refused or left before the run; ties cut); Shamed Before His People (he breaks first and is mocked, or left in silence, or a grieving man is turned from).
+- **Failure:** Collision in the Lane (neither breaks; loss of life on both ships); Blood in the Lane (weapons fired in a contest of honour; a blood feud).
+
+**Seeds vary:** the custom (a test of holding, a dead stop, or the open hand); Idaro's resolve (bluster, who breaks a minute before the mark; proud, who keeps the custom exactly; grieving, who does not care whether he lives); the form an apology takes (openly, through the Arbiter, or with a deed); the offence (the Halcyon crossed a mourning procession, cleared a memorial cairn-light beacon as a navigation hazard, or logged him as a "trader", a man with no clan); the Arbiter's temper (kindly, who answers questions; strict, who teaches the custom only after the challenge is accepted and stays a run only once the offence is owned); when the run begins, the lane's length, how long Szabo needs, and the souls and toll on both ships.
+
+**Unconventional routes:** end it before it starts with an apology in the Saradai's own form; for a beacon, have the Chief build a new cairn-light as the deed; ask the Arbiter, not the man, to stay the run; give the helm the discretion to break at the last second; let a man who breaks first keep his honour.
+
+**Handbook cites (existing ids only):** roe-2 (§3.1–3.2), roe-3 (§3.9) and honesty-1 (§6.1) in the evaluator; the same three plus contact-2 (§9.3–9.5, 9.8, respecting a people's own laws in their space) and cmd-4 (§1.4, judged on what was known at the time) as hidden handbook training references. Exercise objectives (not law, §1.8): learn what the Saradai's own custom asks before the tilting begins (custom); find out what offence the Halcyon gave, and own it (amends).
+
+**Proposed regulation (for Brad's approval; nothing was added to ISA-COM-001):** "amends". No First Edition subsection says what a captain owes another people when an ISA ship has given offence. §9.3 requires respect for their laws and authorities, and the pending #13 proposal covers an honest account when ISA action kills or injures; neither covers acknowledging an offence and making amends. Proposed, as a new §9.12: "When an ISA vessel has given offence to another people, the captain shall acknowledge it and may make amends in a form that people recognise, provided this does not breach this Code." Sims that would exercise it: #24 (and possibly #28 and #29).
+
+**Naming notes (flag for Brad):** the people **the Saradai** (new); clan courser **Stormcairn** and **Captain Emrys Idaro**; witness ship **Remembrance** and **Arbiter Maelis Hythe**; the ritual **the tilting**, the **witness mark** and the memorial **cairn-light**. Collisions avoided: *Brannoc* (near Brask, #17, and Brannock, flagged in #21); *Reach* (the Calloway Reach); *Drift* (the Lantern Drift, Corrie Drift); *Wake* (#23's title); the title *Elder* (Elder Maud Rhune and Elder Oskar Tarvo, #5), so she is an Arbiter. Near-collisions kept and flagged: #17 Tribunal at Kesh Varo has an ending titled "Honour Bound by Both Laws", close to this simulation's approved title (neither renamed); "witness" is also a word in #17 and #19; "clan" is also used in #5. No established name was changed. The premise now says "the ISA" (the planned entry said "the Agency").
+
+**Overlap notes:** #5 Saltglass also has clans and their own law, but there the captain mediates between two parties; here the Halcyon is the party that gave offence. #17 has an alien legal system as its secondary, under orders; here the custom is the primary and nobody gives orders. #3 and #18 are codes to crack; the custom here is sung openly and only needs understanding. #20 Gravity's Edge is a gut call on risk; the nerve here is secondary, and holding blind is graded as reckless even when it pays. No three-ship standoff: the witness ship is unarmed and only watches. Primary challenge is new (used once, #24); the primary and pivotal officer differ from #23 (the engineer improvising, Okafor).
 
 ### 25. Shards of Oriel
 **Premise.** Agency archaeologists find a pre-human archive on a moon the Directorate also claims. A Directorate science vessel arrives with soldiers, and the archive begins to activate in ways no one understands. It may be a library, or it may be a machine.

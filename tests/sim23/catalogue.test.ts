@@ -38,7 +38,7 @@ describe('catalogue and registry', () => {
     expect(scenarioFor('wake-of-the-sundered')).toBe(G);
     expect(G.title).toBe(x.title);
     expect(TRAINING_SCENARIOS['wake-of-the-sundered']).toBe(G);
-    expect(SIMULATIONS.length).toBe(23);
+    expect(SIMULATIONS.length).toBeGreaterThanOrEqual(23);
   });
 
   it('names resolve to the right simulation, and older names are unchanged', () => {

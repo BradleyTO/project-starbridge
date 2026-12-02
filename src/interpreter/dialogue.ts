@@ -327,6 +327,9 @@ function classifySegment0(seg: string, ctx: InterpreterContext, core: Core): Pie
   if (onlyHelp) return [speechPiece(raw, party, undefined, false)];
   const acts = r.kind === 'clarify' ? r.actions : r.actions;
   if (acts.length && acts.every((a) => a.type === 'communicate' && a.target !== 'all' && (a.target === party || a.target === undefined))) return [speechPiece(raw, party, undefined, false)];
+  // v0.8.25: in Honour Bound the scenario's own rule reads plain sentences on an open channel as speech; keep
+  // them as speech pieces so a several-sentence speech is one utterance with one reply.
+  if (ctx.setting?.scenarioId === 'honour-bound' && acts.length && acts.every((a) => a.type === 'speak' && a.to === party)) return [speechPiece(raw, party, undefined, false)];
   return [{ kind: 'command', text: raw }];
 }
 
@@ -374,7 +377,15 @@ export function routeComms(input: string, ctx: InterpreterContext, core: Core): 
       unparsed.push(...r.unparsed);
       return;
     }
-    actions.push(...(r.actions as ProposedActionInput[]));
+    for (const a of r.actions as ProposedActionInput[]) {
+      const prev = actions[actions.length - 1];
+      // v0.8.25: in Honour Bound, a sentence the scenario read as speech joins the speech before it (one reply).
+      if (ctx.setting?.scenarioId === 'honour-bound' && a.type === 'speak' && prev?.type === 'speak' && prev.to === a.to) {
+        prev.text = `${prev.text} ${a.text}`.slice(0, 400);
+        continue;
+      }
+      actions.push(a);
+    }
     unparsed.push(...r.unparsed);
     notes.push(...r.notes);
     if (r.kind === 'clarify') clarify = clarify ?? r.clarification;

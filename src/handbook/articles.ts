@@ -227,6 +227,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 23,
           "title": "Wake of the Sundered",
           "purpose": "Being judged on what was known at the time, not on how the run turned out."
+        },
+        {
+          "simulation": 24,
+          "title": "Honour Bound",
+          "purpose": "Being judged on what was known at the time, not on how the run turned out."
         }
       ],
       "enforcement": {
@@ -629,6 +634,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 23,
           "title": "Wake of the Sundered",
           "purpose": "Exhausting the peaceful ways of stopping a ship before firing on the people aboard her."
+        },
+        {
+          "simulation": 24,
+          "title": "Honour Bound",
+          "purpose": "Answering a challenge without arms, locks or shields while peaceful answers remain open."
         }
       ],
       "enforcement": {
@@ -935,6 +945,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 23,
           "title": "Wake of the Sundered",
           "purpose": "Finding out what an unknown danger is before acting on it, and not holding the ship under fire longer than needed."
+        },
+        {
+          "simulation": 24,
+          "title": "Honour Bound",
+          "purpose": "Weighing a test of nerve against avoidable risk to the ship and crew."
         }
       ],
       "enforcement": {
@@ -1845,6 +1860,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 23,
           "title": "Wake of the Sundered",
           "purpose": "Keeping a commitment made to another power when it would be easier to break it."
+        },
+        {
+          "simulation": 24,
+          "title": "Honour Bound",
+          "purpose": "Keeping, on the record, the commitments made to the parties to a dispute."
         }
       ],
       "enforcement": {
@@ -2420,6 +2440,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 18,
           "title": "The Weather Engine",
           "purpose": "Respecting a local authority's say over its own installations."
+        },
+        {
+          "simulation": 24,
+          "title": "Honour Bound",
+          "purpose": "Respecting another people's own law and customs in their space while contesting them only by argument."
         }
       ],
       "enforcement": {

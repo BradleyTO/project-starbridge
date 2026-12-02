@@ -2317,6 +2317,93 @@ for (const [name, w, h] of [['tablet-portrait', 820, 1180], ['tablet-landscape',
   await ctxS.close();
 }
 
+// ============================================================== v0.8.25 ====
+// Training Simulation 024: Honour Bound. Listed, launched by name, Szabo's study of the custom, the
+// offence found, the man read, the answer the custom asks (or the Arbiter asked to stay the run), an
+// ending, AAR filed.
+{
+  const ctxH = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await ctxH.addInitScript(stubs);
+  const pg = await ctxH.newPage();
+  pg.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  pg.on('pageerror', (e) => errors.push(String(e)));
+  const allH = async () => (await pg.innerText('[data-testid=narrative]')) + '\n' + (await pg.innerText('[data-testid=comms]'));
+  const modeH = () => pg.getAttribute('[data-testid=mode-banner]', 'data-mode');
+  const endedH = async () => (await pg.locator('[data-testid=outcome]').count()) > 0;
+  await pg.goto(withSeed(15), { waitUntil: 'networkidle' });
+  await pg.waitForTimeout(600);
+  await skipIntro(pg);
+  await sendOn(pg, 'Computer, list simulations', 600);
+  check('sim24: "list simulations" names Honour Bound', /Honour Bound/.test(await allH()));
+  if (!(await pg.locator('[data-testid=hub]').count())) await pg.click('[data-testid=open-hub]');
+  await pg.click('[data-testid=hub-tab-archive]');
+  await pg.waitForTimeout(150);
+  check('sim24: Mission Archive lists Training Simulation 024', /Training Simulation 024: Honour Bound/.test(await pg.innerText('[data-testid=hub]')) && (await pg.locator('[data-testid=archive-train-TRN-honour]').count()) === 1);
+  await pg.click('[data-testid=hub-close]');
+  await pg.waitForTimeout(100);
+  await sendOn(pg, 'Computer, begin the Honour Bound simulation', 1200);
+  await pg.waitForSelector('[data-testid=mode-banner][data-mode=simulation]');
+  check('sim24: launch by name starts a simulation', (await modeH()) === 'simulation');
+  await pg.waitForTimeout(4500);
+  await skipIntro(pg);
+  let th = await allH();
+  check('sim24: intro plays (the Stormcairn, the Remembrance, Captain Idaro, the Arbiter, the tilting)', /Stormcairn/.test(th) && /Remembrance/.test(th) && /Emrys Idaro/.test(th) && /Arbiter/.test(th) && /tilting/.test(th) && /the ISA/.test(th), th.slice(0, 300));
+  await pg.screenshot({ path: `${SHOTS}/sim24-01-intro.png` });
+  check('sim24: the clan courser on sensors by name', /Saradai clan courser/i.test(await pg.innerText('[data-testid=contact-kestrel]')));
+  await sendOn(pg, 'Szabo, study the custom', 500);
+  await sendOn(pg, 'what did we do to offend them?', 500);
+  th = await allH();
+  check('sim24: Szabo finds the offence in the log', /found it in our log/.test(th), th.slice(-400));
+  const offence = /procession/.test(th) ? 'crossed your mourning procession' : /cairn-light/.test(th) ? 'put out your cairn-light beacon' : 'called him a trader';
+  await sendOn(pg, 'hail the Stormcairn', 600);
+  await sendOn(pg, 'close the channel', 500);
+  await sendOn(pg, 'Szabo, is he bluffing?', 500);
+  for (let i = 0; i < 4 && !/Captain, I have it/.test(await allH()); i++) await sendOn(pg, 'wait', 400);
+  th = await allH();
+  check("sim24: Szabo reads what the custom really asks", /test of holding|dead stop|turn to starboard together/.test(th), th.slice(-500));
+  await pg.screenshot({ path: `${SHOTS}/sim24-02-custom.png` });
+  const custom = /test of holding/.test(th) ? 'hold' : /dead stop/.test(th) ? 'still' : 'open';
+  if (/grief under every word/.test(th)) {
+    await sendOn(pg, 'hail the Remembrance', 600);
+    await sendOn(pg, `Arbiter, our ship ${offence}; that wrong was ours. Captain Idaro is grieving and does not care if he lives; I ask you to stay the run.`, 800);
+  } else {
+    await sendOn(pg, 'Adeyemi, break at the last second if he does not', 500);
+    let acted = false;
+    for (let i = 0; i < 30 && !(await endedH()); i++) {
+      th = await allH();
+      if (/He has broken, Captain/.test(th)) {
+        await sendOn(pg, 'broadcast to both ships: you ran the lane with courage, Captain Idaro; there is no shame in it', 600);
+        continue;
+      }
+      if (!acted && custom !== 'hold' && /27 thousand kilometres/.test(th)) {
+        acted = true;
+        await sendOn(pg, custom === 'still' ? 'all stop' : 'turn to starboard', 500);
+        continue;
+      }
+      await sendOn(pg, 'wait', 400);
+    }
+  }
+  for (let i = 0; i < 30 && !(await endedH()); i++) await sendOn(pg, 'wait', 400);
+  await pg.waitForSelector('[data-testid=outcome]');
+  const outH = await pg.innerText('[data-testid=outcome]');
+  check('sim24: led to a success ending', /A Sanctioned Draw|Honour Without Humiliation|An Apology in Their Own Form|The Arbiter Stays the Run/i.test(outH), outH.slice(0, 200));
+  th = await allH();
+  const LEAK24 = /Prefect|Ashen Covenant|Tallis|Sabeth|Thornwake|Cantor|Brenn|Teyma|Paley|Larkspur|Saltglass|Rhune|Tarvo|Hollis|Brack|Teague|Saffron Mule|Gannet|Hesper|Krenn|Vesk|Sallow|Fosse|Vell Crossing|Eventide|Wick|Vollan|Kittiwake|Orrey|Sorrel|Roake|Dahl|Marchbank|Wrenmoor|Iron Psalm|Sable Narrows|Crake|Haskett|Gardener|Coldwater|Plumb Line|Penhale|Corley|Toller|Hadley|Myrr|Ketter|Mattock|Ember Tide|Strome|Ferrier|Tamber|Stavely|Seraphine|Vory|Stern Mercy|Calderon|Seventh Bell|Harrow Lane|Caradoc|Thistledown|Kemble|Quell|Dividend|Hagfish|Draycott|Skerrit|Veyl|Gavel|Bryony|Citrine|Nessa|Looking Glass|Glass Nebula|Askel|Lirra|Soth|Yasha|Toras|Brask|Quiet Stone|Orun Hold|Kesh Varo|Meridian|Quarrie|Marit|Greywall|Anwen|Bastian|Weather Engine|Aubrel|Ostrin|Mallory|Stannard|Civic Guard|Tamsin|Hollow Crown|hostage|Vagrant|Corriden|Lisle|Aalto|Lodestar|Istra|Kaminski|Pipit|Ordinal|Kovar|Ninefold|Keystone|Cinder Vale|Sennet|Lantry|Abernethy|Ilves|Mossback|Clementine|Hollyhock|Sundered|Ambry|Threnody|Gilded Vow|Achterberg|Ebner|Grange|Directorate|\[[a-zA-Z_]+\]|undefined|Intergalactic Agency|the Agency/;
+  check('sim24: no other simulation\'s names leak in', !LEAK24.test(th), (th.match(new RegExp(`.{0,60}(${LEAK24.source}).{0,60}`)) ?? [''])[0]);
+  await pg.screenshot({ path: `${SHOTS}/sim24-03-outcome.png` });
+  if (await pg.locator('[data-testid=outcome-aar]').count()) await pg.click('[data-testid=outcome-aar]');
+  await pg.waitForTimeout(300);
+  const aarH = (await pg.locator('[data-testid=aar]').count()) ? await pg.innerText('[data-testid=aar]') : '';
+  check('sim24: AAR is available, cites regulations and has no percentages', /Honour Bound/i.test(aarH) && /ISA regulations/.test(aarH) && !/\d\s*%/.test(aarH), aarH.slice(0, 200));
+  await pg.screenshot({ path: `${SHOTS}/sim24-04-aar.png`, fullPage: true });
+  if (await pg.locator('[data-testid=aar-close]').count()) await pg.click('[data-testid=aar-close]');
+  await pg.setViewportSize({ width: 390, height: 844 });
+  await pg.waitForTimeout(400);
+  const ovH = await pg.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  check('sim24 phone: no horizontal overflow', ovH <= 0, `overflow ${ovH}px`);
+  await ctxH.close();
+}
+
 // ============================================================== v0.8.0 =====
 // The Captain's Handbook: contents, articles, search, bridge commands in every timeline (state untouched),
 // report citations, spoiler safety, desktop and phone width.
