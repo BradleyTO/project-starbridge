@@ -309,6 +309,9 @@ function classifySegment0(seg: string, ctx: InterpreterContext, core: Core): Pie
     if (party) return [speechPiece(restoreCase(raw, say[2]), party, 'say', true)];
   }
   const v = vocative(t, ctx);
+  // v0.8.26: in Shards of Oriel two people share the Axiom's channel, so keep the name ("Major Steiner, …")
+  // in the line: the scenario decides whether the Savant or the Major answers.
+  if (v && ctx.setting?.scenarioId === 'shards-of-oriel') return [speechPiece(raw, v.party, undefined, false)];
   if (v) return [speechPiece(restoreCase(raw, v.rest), v.party, undefined, false)];
   if (!ctx.channel) return [{ kind: 'command', text: raw }];
   // Channel open: first/second-person statements and questions about them are speech.

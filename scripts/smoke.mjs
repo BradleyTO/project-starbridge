@@ -2404,6 +2404,82 @@ for (const [name, w, h] of [['tablet-portrait', 820, 1180], ['tablet-landscape',
   await ctxH.close();
 }
 
+// ============================================================== v0.8.26 ====
+// Training Simulation 025: Shards of Oriel. Listed, launched by name, Varga's study of the archive, the
+// dig team's sample stopped and instruments placed, the finding, the readings shared with the Major and a
+// joint expedition proposed, whatever the finding asks, an ending, AAR filed.
+{
+  const ctxO = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await ctxO.addInitScript(stubs);
+  const pg = await ctxO.newPage();
+  pg.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  pg.on('pageerror', (e) => errors.push(String(e)));
+  const allO = async () => (await pg.innerText('[data-testid=narrative]')) + '\n' + (await pg.innerText('[data-testid=comms]'));
+  const modeO = () => pg.getAttribute('[data-testid=mode-banner]', 'data-mode');
+  const endedO = async () => (await pg.locator('[data-testid=outcome]').count()) > 0;
+  await pg.goto(withSeed(16), { waitUntil: 'networkidle' });
+  await pg.waitForTimeout(600);
+  await skipIntro(pg);
+  await sendOn(pg, 'Computer, list simulations', 600);
+  check('sim25: "list simulations" names Shards of Oriel', /Shards of Oriel/.test(await allO()));
+  if (!(await pg.locator('[data-testid=hub]').count())) await pg.click('[data-testid=open-hub]');
+  await pg.click('[data-testid=hub-tab-archive]');
+  await pg.waitForTimeout(150);
+  check('sim25: Mission Archive lists Training Simulation 025', /Training Simulation 025: Shards of Oriel/.test(await pg.innerText('[data-testid=hub]')) && (await pg.locator('[data-testid=archive-train-TRN-oriel]').count()) === 1);
+  await pg.click('[data-testid=hub-close]');
+  await pg.waitForTimeout(100);
+  await sendOn(pg, 'Computer, begin the Shards of Oriel simulation', 1200);
+  await pg.waitForSelector('[data-testid=mode-banner][data-mode=simulation]');
+  check('sim25: launch by name starts a simulation', (await modeO()) === 'simulation');
+  await pg.waitForTimeout(4500);
+  await skipIntro(pg);
+  let to = await allO();
+  check('sim25: intro plays (Oriel, the Lapwing, the Axiom, Dr. Prentice, the Savant, the Major)', /Oriel/.test(to) && /Lapwing/.test(to) && /Axiom/.test(to) && /Julian Prentice/.test(to) && /Savant Margarethe Falk/.test(to) && /Major Joachim Steiner/.test(to) && /the ISA/.test(to), to.slice(0, 300));
+  await pg.screenshot({ path: `${SHOTS}/sim25-01-intro.png` });
+  check('sim25: the survey lander on sensors by name', /ISA survey lander/i.test(await pg.innerText('[data-testid=contact-kestrel]')));
+  await sendOn(pg, 'Varga, study the archive', 500);
+  await sendOn(pg, 'hail the Lapwing', 600);
+  await sendOn(pg, 'Do not cut a sample.', 500);
+  await sendOn(pg, 'Place instruments on the shards.', 500);
+  await sendOn(pg, 'close the channel', 500);
+  await sendOn(pg, "Szabo, listen to the Axiom's traffic", 500);
+  for (let i = 0; i < 6 && !/Captain, I have it/.test(await allO()); i++) await sendOn(pg, 'wait', 400);
+  to = await allO();
+  check("sim25: Varga finds what the archive is", /Captain, I have it/.test(to), to.slice(-500));
+  await pg.screenshot({ path: `${SHOTS}/sim25-02-finding.png` });
+  const nature = /It is a machine/.test(to) ? 'engine' : /it is dying/.test(to) ? 'failing' : 'library';
+  await sendOn(pg, 'hail the Axiom', 600);
+  await sendOn(pg, 'Major Steiner, we share our readings with you.', 600);
+  await sendOn(pg, 'Major Steiner, I propose a joint expedition.', 600);
+  to = await allO();
+  check('sim25: the Major agrees to a joint expedition', /joint expedition|Agreed, Captain/.test(to.slice(-900)), to.slice(-500));
+  await sendOn(pg, 'close the channel', 500);
+  if (nature === 'engine') {
+    await sendOn(pg, 'hail the Lapwing', 600);
+    await sendOn(pg, 'Get out of the cavern now.', 500);
+    await sendOn(pg, 'close the channel', 500);
+  } else if (nature === 'failing') await sendOn(pg, 'Okafor, feed power to the archive', 500);
+  for (let i = 0; i < 30 && !(await endedO()); i++) await sendOn(pg, 'wait', 400);
+  await pg.waitForSelector('[data-testid=outcome]');
+  const outO = await pg.innerText('[data-testid=outcome]');
+  check('sim25: led to a success ending', /A Joint Expedition|Asleep and Whole|Its Message to Both Powers/i.test(outO), outO.slice(0, 200));
+  to = await allO();
+  const LEAK25 = /Prefect|Ashen Covenant|Tallis|Sabeth|Thornwake|Cantor|Brenn|Teyma|Paley|Larkspur|Saltglass|Rhune|Tarvo|Hollis|Brack|Teague|Saffron Mule|Gannet|Hesper|Krenn|Vesk|Sallow|Fosse|Vell Crossing|Eventide|Wick|Vollan|Kittiwake|Orrey|Sorrel|Roake|Dahl|Marchbank|Wrenmoor|Iron Psalm|Sable Narrows|Crake|Haskett|Gardener|Coldwater|Plumb Line|Penhale|Corley|Toller|Hadley|Myrr|Ketter|Mattock|Ember Tide|Strome|Ferrier|Tamber|Stavely|Seraphine|Vory|Stern Mercy|Calderon|Seventh Bell|Harrow Lane|Caradoc|Thistledown|Kemble|Quell|Dividend|Hagfish|Draycott|Skerrit|Veyl|Gavel|Bryony|Citrine|Nessa|Looking Glass|Glass Nebula|Askel|Lirra|Soth|Yasha|Toras|Brask|Quiet Stone|Orun Hold|Kesh Varo|Meridian|Quarrie|Marit|Greywall|Anwen|Bastian|Weather Engine|Aubrel|Ostrin|Mallory|Stannard|Civic Guard|Tamsin|Hollow Crown|hostage|Vagrant|Corriden|Lisle|Aalto|Lodestar|Istra|Kaminski|Pipit|Ordinal|Kovar|Ninefold|Keystone|Cinder Vale|Sennet|Lantry|Abernethy|Ilves|Mossback|Clementine|Hollyhock|Sundered|Ambry|Threnody|Gilded Vow|Achterberg|Ebner|Grange|Saradai|Stormcairn|Remembrance|Idaro|Hythe|Arbiter|tilting|\[[a-zA-Z_]+\]|undefined|Intergalactic Agency|the Agency/;
+  check('sim25: no other simulation\'s names leak in', !LEAK25.test(to), (to.match(new RegExp(`.{0,60}(${LEAK25.source}).{0,60}`)) ?? [''])[0]);
+  await pg.screenshot({ path: `${SHOTS}/sim25-03-outcome.png` });
+  if (await pg.locator('[data-testid=outcome-aar]').count()) await pg.click('[data-testid=outcome-aar]');
+  await pg.waitForTimeout(300);
+  const aarO = (await pg.locator('[data-testid=aar]').count()) ? await pg.innerText('[data-testid=aar]') : '';
+  check('sim25: AAR is available, cites regulations and has no percentages', /Shards of Oriel/i.test(aarO) && /ISA regulations/.test(aarO) && !/\d\s*%/.test(aarO), aarO.slice(0, 200));
+  await pg.screenshot({ path: `${SHOTS}/sim25-04-aar.png`, fullPage: true });
+  if (await pg.locator('[data-testid=aar-close]').count()) await pg.click('[data-testid=aar-close]');
+  await pg.setViewportSize({ width: 390, height: 844 });
+  await pg.waitForTimeout(400);
+  const ovO = await pg.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  check('sim25 phone: no horizontal overflow', ovO <= 0, `overflow ${ovO}px`);
+  await ctxO.close();
+}
+
 // ============================================================== v0.8.0 =====
 // The Captain's Handbook: contents, articles, search, bridge commands in every timeline (state untouched),
 // report citations, spoiler safety, desktop and phone width.

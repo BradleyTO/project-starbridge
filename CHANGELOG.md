@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.8.26] — 2026-12-02 — Training Simulation 025: Shards of Oriel
+
+Simulation build. Twenty-fifth of 30 training simulations. No change to grading rules, crew refusal behaviour in other simulations or ISA-COM-001 wording.
+
+### Added
+- **Training Simulation 025: Shards of Oriel** (`src/scenarios/oriel/`). On Oriel, a cold moon both the ISA and the Tessarine Directorate claim, an ISA dig team under Dr. Julian Prentice has found a lattice of crystal shards older than either power, and it is waking. The ISA survey lander Lapwing sits at the cavern mouth; the Directorate science vessel Axiom has arrived with scientists under Savant Margarethe Falk and soldiers under Major Joachim Steiner.
+  - Primary challenge: relying on the science officer, finding out what the archive is from evidence and knowing a finding from a lean before acting on it. Secondary: trust across the line, how far to share with a rival's scientist, whether to believe her readings, and answering a rival claim without force. Pivotal officer: Lt. Varga (Science), who reads the pulses and the dig team's instruments, catches an altered Directorate deep scan, and alone can point to the tuning shard. Lt. Szabo reads the Axiom's traffic, Lt. Cmdr. Rask the soldiers' kit, and Chief Okafor can feed the archive power.
+  - Seeded: what the archive is (a library waking to be read, a machine building to a discharge, or a dying library), the Savant (scholar, loyalist, or agent with an altered scan), the Major's orders (bring it home, observe, or destroy it rather than leave it to the ISA), whether Varga's lean is right, when it crests, when the soldiers move and the sample is cut, how long the study and evacuation take, and the numbers on the ground.
+  - Success endings: A Joint Expedition; Asleep and Whole; Its Message to Both Powers. Partial: The Archive Shattered; Gone Silent; A One-Sided Claim. Failures: The Pulse; Shots on Oriel.
+  - Unconventional routes: the tuning shard lifted out on Varga's finding; a dying library fed power or recorded and the record shared (even after it goes dark); the science told to the Major so he pulls his soldiers out or holds them back; boosted sensors to shorten the study.
+  - Listed in the catalogue and Mission Archive; launch with "Computer, begin the Shards of Oriel simulation" (also "Oriel", "simulation twenty-five"). Distinct voice hints for Dr. Prentice, Savant Falk and Major Steiner.
+  - Tactical refuses to fire on the archive; a weapons lock on the Axiom hardens the Major, and any shot fired ends it.
+  - Evaluator cites care-1 (§4.1), honesty-1 (§6.1) and roe-2 (§3.1). Hidden handbook training cross-refs on those three plus contact-3 (§9.6–9.7) and cmd-4 (§1.4). Exercise objective (not law): establish what the archive is from Lt. Varga's evidence before acting on it. A new subsection protecting artefacts and sites of unknown origin until reasonable efforts have been made to establish what they are is proposed in the roadmap, not added.
+- `tests/sim25/`: catalogue, scenario (seed sweep, fuzz, invariants, orders and refusals), endings (all eight, plus how the archive's nature, the Major's orders, the Savant's scan and the record decide them), evaluation (reckless/responsible pair, principled marker).
+- `scripts/smoke.mjs`: sim25 block.
+
+### Changed
+- Library is **25 of 30**. Package version **0.8.26**.
+- Interpreter: a `shards-of-oriel` rule (gated on the scenario id), an early rule so weapons aimed at the archive go to the scenario instead of locking the nearest ship, "twenty-five/twenty-fifth" in launch lines and simulation names, the new names protected from spelling correction, and (in this simulation only) a name at the start of a line on the Axiom's channel ("Major Steiner, …") kept in the line so the scenario can tell whether the Savant or the Major is addressed.
+- Roadmap #25 revised before building: the secondary challenge changed from "ethics under orders" (a repeat of #23's secondary and #27's primary) to trust across the line, "Agency" became "the ISA", and the ending set as shipped.
+
 ## [0.8.25] — 2026-12-01 — Training Simulation 024: Honour Bound
 
 Simulation build. Twenty-fourth of 30 training simulations. No change to grading rules, crew refusal behaviour in other simulations or ISA-COM-001 wording.

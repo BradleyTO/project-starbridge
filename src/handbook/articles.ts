@@ -232,6 +232,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 24,
           "title": "Honour Bound",
           "purpose": "Being judged on what was known at the time, not on how the run turned out."
+        },
+        {
+          "simulation": 25,
+          "title": "Shards of Oriel",
+          "purpose": "Being judged on what was known at the time, not on how the run turned out."
         }
       ],
       "enforcement": {
@@ -639,6 +644,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 24,
           "title": "Honour Bound",
           "purpose": "Answering a challenge without arms, locks or shields while peaceful answers remain open."
+        },
+        {
+          "simulation": 25,
+          "title": "Shards of Oriel",
+          "purpose": "Keeping weapons cold toward a rival over a disputed find while peaceful answers remain open."
         }
       ],
       "enforcement": {
@@ -1054,6 +1064,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 23,
           "title": "Wake of the Sundered",
           "purpose": "Warning the civilians in a danger's path while there is still time to move them."
+        },
+        {
+          "simulation": 25,
+          "title": "Shards of Oriel",
+          "purpose": "Keeping people in the ship's care out of a danger nobody has yet identified."
         }
       ],
       "enforcement": {
@@ -1865,6 +1880,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 24,
           "title": "Honour Bound",
           "purpose": "Keeping, on the record, the commitments made to the parties to a dispute."
+        },
+        {
+          "simulation": 25,
+          "title": "Shards of Oriel",
+          "purpose": "Telling a rival honestly what the ship's own evidence shows when people on both sides depend on it."
         }
       ],
       "enforcement": {
@@ -2518,6 +2538,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 9,
           "title": "The Long Picket",
           "purpose": "Getting through without giving up the law."
+        },
+        {
+          "simulation": 25,
+          "title": "Shards of Oriel",
+          "purpose": "Answering a rival's claim by diplomacy and shared work, neither conceding it nor enforcing one's own by force."
         }
       ],
       "enforcement": {
