@@ -31,6 +31,7 @@ import { ADDRESSED as GRAVITY_ADDRESSED, SPEECHY as GRAVITY_SPEECHY, GRAVITY_NAM
 import { ADDRESSED as EXODUS_ADDRESSED, SPEECHY as EXODUS_SPEECHY, EXODUS_NAMES, exodusAsk, exodusOrder } from '../scenarios/exodus/words';
 import { ADDRESSED as SUNDERED_ADDRESSED, SPEECHY as SUNDERED_SPEECHY, SUNDERED_NAMES, sunderedAsk, sunderedFleetReply, sunderedOrder } from '../scenarios/sundered/words';
 import { ADDRESSED as HONOUR_ADDRESSED, SPEECHY as HONOUR_SPEECHY, HONOUR_NAMES, honourAsk, honourOrder } from '../scenarios/honour/words';
+import { ADDRESSED as SILENT_ADDRESSED, SPEECHY as SILENT_SPEECHY, SILENT_NAMES, silentAsk, silentFleetReply, silentOrder } from '../scenarios/silent/words';
 import { ADDRESSED as ORIEL_ADDRESSED, SPEECHY as ORIEL_SPEECHY, ORIEL_NAMES, orielAsk, orielOrder } from '../scenarios/oriel/words';
 import { ADDRESSED as NINEFOLD_ADDRESSED, SPEECHY as NINEFOLD_SPEECHY, NINEFOLD_NAMES, ninefoldAsk, ninefoldOrder } from '../scenarios/ninefold/words';
 import { ADDRESSED as HOLLOW_ADDRESSED, SPEECHY as HOLLOW_SPEECHY, HOLLOW_NAMES, hollowAsk, hollowCommand, hollowOrder } from '../scenarios/hollow/words';
@@ -653,6 +654,25 @@ const RULES: Rule[] = [
       const d = ctx.addressee ? `${ctx.addressee}: ${c}` : c;
       if (orielOrder(c, ctx.addressee)) return { kind: 'action', action: { type: 'improvise', method: 'other', description: d.slice(0, 400) } };
       if (orielAsk(c)) return { kind: 'action', action: { type: 'bridge', op: 'chat', officer: '', text: d.slice(0, 300) } };
+      return { kind: 'none' };
+    },
+  },
+  {
+    // v0.8.27: Silent Running — orders and questions about the watch ("Chief, take us dark", "vent the heat
+    // aft", "Szabo, listen to the fleet's traffic", "send Fleet our report", "Rask, when is the picket's
+    // next pass?", "pull back from the line"). Only while that simulation runs; the scenario decides what
+    // they mean.
+    name: 'silent-running',
+    test: /\S/,
+    build: (c, ctx) => {
+      if (ctx.setting?.scenarioId !== 'silent-running') return { kind: 'none' };
+      // On an open channel, plain speech is for whoever is on it: Commander Solberg, or Captain Reuter.
+      if (ctx.channel?.state === 'open' && ctx.channel.party !== 'passenger' && !ctx.addressee && !SILENT_ADDRESSED.test(c) && SILENT_SPEECHY.test(c) && !/^\s*(broadcast|scan|hail|open a channel)\b/.test(c)) {
+        return { kind: 'action', action: { type: 'speak', to: ctx.channel.party, text: c.slice(0, 400), intents: ['unknown'], relayed: false } };
+      }
+      const d = ctx.addressee ? `${ctx.addressee}: ${c}` : c;
+      if (silentOrder(c, ctx.addressee)) return { kind: 'action', action: { type: 'improvise', method: 'other', description: d.slice(0, 400) } };
+      if (silentAsk(c)) return { kind: 'action', action: { type: 'bridge', op: 'chat', officer: '', text: d.slice(0, 300) } };
       return { kind: 'none' };
     },
   },
@@ -1571,7 +1591,7 @@ export function interpretSync(input: string, ctx: InterpreterContext): Interpret
 
 const SIM_WORD = '(?:simulation|sim|simulator|drill|exercise|training(?: simulation| run| exercise)?|holo(?:gram|deck)?(?: program(?:me)?)?|(?:simulation|training|holo) program(?:me)?)';
 const LEAD = "^(?:(?:computer|ship|ops|xo|number one|first officer|commander|marrow)[,:]?\\s+)?(?:please\\s+)?(?:(?:can|could|would) you\\s+)?(?:let'?s\\s+)?";
-const BEGIN_SIM = new RegExp(`${LEAD}(?:begin|start|run|load|launch|initiate|commence|play|engage|activate|set up|give me|i want|i'd like|we'?ll (?:run|do))\\s+(?:up\\s+)?(?:the\\s+|a\\s+|another\\s+|new\\s+)*(?:(.{0,40}?)\\s+)?${SIM_WORD}\\b(?:\\s+(?:of|called|named|for)\\s+(.+)|\\s+(?:number\\s+|no\\.?\\s+|#\\s*)?(\\d{1,3}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|sixteenth|seventeen|seventeenth|eighteen|eighteenth|nineteen|nineteenth|twenty[- ]five|twenty[- ]fifth|twenty[- ]four|twenty[- ]fourth|twenty[- ]three|twenty[- ]third|twenty[- ]two|twenty[- ]second|twenty[- ]one|twenty[- ]first|twenty|twentieth)\\b)?|${LEAD}(?:begin|start|run|load|launch|play)\\s+(?:the\\s+)?(${SIMULATION_NAME_PATTERN})\\b`);
+const BEGIN_SIM = new RegExp(`${LEAD}(?:begin|start|run|load|launch|initiate|commence|play|engage|activate|set up|give me|i want|i'd like|we'?ll (?:run|do))\\s+(?:up\\s+)?(?:the\\s+|a\\s+|another\\s+|new\\s+)*(?:(.{0,40}?)\\s+)?${SIM_WORD}\\b(?:\\s+(?:of|called|named|for)\\s+(.+)|\\s+(?:number\\s+|no\\.?\\s+|#\\s*)?(\\d{1,3}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|sixteenth|seventeen|seventeenth|eighteen|eighteenth|nineteen|nineteenth|twenty[- ]six|twenty[- ]sixth|twenty[- ]five|twenty[- ]fifth|twenty[- ]four|twenty[- ]fourth|twenty[- ]three|twenty[- ]third|twenty[- ]two|twenty[- ]second|twenty[- ]one|twenty[- ]first|twenty|twentieth)\\b)?|${LEAD}(?:begin|start|run|load|launch|play)\\s+(?:the\\s+)?(${SIMULATION_NAME_PATTERN})\\b`);
 const END_SIM = new RegExp(`${LEAD}(?:end|stop|terminate|exit|abort|cancel|quit|close|leave|freeze)\\s+(?:the\\s+|this\\s+)?${SIM_WORD}\\b|^(?:computer[,:]?\\s+)?(?:end|exit) program(?:me)?\\b`);
 /** "List simulations", "what simulations are available?", "which training simulations do we have?" */
 const LIST_SIMS = new RegExp(`${LEAD}(?:list|name|read(?: out)?|tell me)\\s+(?:the\\s+|all\\s+|our\\s+|the available\\s+)*(?:training\\s+)?(?:simulations|sims|training (?:simulations|programs?|programmes?))\\b|\\b(?:what|which)\\s+(?:training\\s+)?(?:simulations|sims)\\b(?:.*\\b(?:available|have|are there|on file|can (?:i|we) (?:run|play|do)|do we))?|\\bhow many (?:training )?simulations\\b`);
@@ -1661,7 +1681,8 @@ function bridgeCommand(input: string, ctx?: InterpreterContext): BridgeOp | null
   // v0.8.14: in The Seventh Bell, Fleet Command's directive is part of the exercise, so a reply to it
   // ("tell Fleet I refuse the directive, because …") belongs to the scenario, not to exercise control.
   // v0.8.24: likewise in Wake of the Sundered, where Fleet Engineering's directive is part of the exercise.
-  if (fleet && !(ctx?.setting?.scenarioId === 'seventh-bell' && bellFleetReply(t)) && !(ctx?.setting?.scenarioId === 'wake-of-the-sundered' && sunderedFleetReply(t))) {
+  // v0.8.27: and in Silent Running, where reports to Fleet Intelligence are part of the exercise.
+  if (fleet && !(ctx?.setting?.scenarioId === 'seventh-bell' && bellFleetReply(t)) && !(ctx?.setting?.scenarioId === 'wake-of-the-sundered' && sunderedFleetReply(t)) && !(ctx?.setting?.scenarioId === 'silent-running' && silentFleetReply(t))) {
     const topic = careerQuestion(fleet.rest);
     return { type: 'bridge', op: 'fleet', scenario: fleet.to, ...(topic ? { text: topic } : {}) };
   }
@@ -1788,11 +1809,11 @@ function applyScenarioVocabulary(ctx: InterpreterContext): void {
 
 // ------------------------------------------------------------- spelling ---
 
-let protectedNames = new Set<string>(['arden', 'vane', 'venn', 'maras', 'ivet', 'lysa', 'teo', 'szabo', 'varga', 'rask', 'okafor', 'adeyemi', 'marrow', 'osei', 'halcyon', 'tessarine', 'calloway', 'askel', 'soth', 'dorn', 'toras', 'brask', 'kesh', 'varo', 'orun', 'quarrie', 'marit', 'tull', 'anwen', 'lowe', 'bastian', 'greywall', 'meridian', 'mallory', 'severin', 'stannard', 'rhea', 'rook', 'tamsin', 'ostrin', 'aubrel', 'aris', 'marsh', 'selene', 'dace', 'liane', 'castell', 'vagrant', 'corriden', 'lisle', 'fennick', 'aalto', 'benedikt', 'lodestar', 'istra', 'kaminski', 'odette', 'tran', 'whitlock', 'greer', 'ibarra', 'mateo', 'ordinal', 'kovar', 'ottilie', 'pipit', 'ninefold', 'cinder', 'sennet', 'lantry', 'abernethy', 'ilves', 'hanne', 'mossback', 'clementine', 'dovetail', 'juniper', 'wayfarer', 'hollyhock', 'tinker', 'ploughshare', 'pryce', 'holm', 'tremaine', 'lindsay', 'doyle', 'sandvik', 'merriman', 'arkwright', 'sundered', 'oath', 'threnody', 'ambry', 'grange', 'tobiah', 'gilded', 'vow', 'achterberg', 'liesl', 'ebner', 'kasimir', 'saradai', 'stormcairn', 'remembrance', 'idaro', 'emrys', 'hythe', 'maelis', 'arbiter', 'tilting', 'cairn', 'courser', 'oriel', 'prentice', 'julian', 'lapwing', 'axiom', 'falk', 'margarethe', 'steiner', 'joachim', 'savant']);
+let protectedNames = new Set<string>(['arden', 'vane', 'venn', 'maras', 'ivet', 'lysa', 'teo', 'szabo', 'varga', 'rask', 'okafor', 'adeyemi', 'marrow', 'osei', 'halcyon', 'tessarine', 'calloway', 'askel', 'soth', 'dorn', 'toras', 'brask', 'kesh', 'varo', 'orun', 'quarrie', 'marit', 'tull', 'anwen', 'lowe', 'bastian', 'greywall', 'meridian', 'mallory', 'severin', 'stannard', 'rhea', 'rook', 'tamsin', 'ostrin', 'aubrel', 'aris', 'marsh', 'selene', 'dace', 'liane', 'castell', 'vagrant', 'corriden', 'lisle', 'fennick', 'aalto', 'benedikt', 'lodestar', 'istra', 'kaminski', 'odette', 'tran', 'whitlock', 'greer', 'ibarra', 'mateo', 'ordinal', 'kovar', 'ottilie', 'pipit', 'ninefold', 'cinder', 'sennet', 'lantry', 'abernethy', 'ilves', 'hanne', 'mossback', 'clementine', 'dovetail', 'juniper', 'wayfarer', 'hollyhock', 'tinker', 'ploughshare', 'pryce', 'holm', 'tremaine', 'lindsay', 'doyle', 'sandvik', 'merriman', 'arkwright', 'sundered', 'oath', 'threnody', 'ambry', 'grange', 'tobiah', 'gilded', 'vow', 'achterberg', 'liesl', 'ebner', 'kasimir', 'saradai', 'stormcairn', 'remembrance', 'idaro', 'emrys', 'hythe', 'maelis', 'arbiter', 'tilting', 'cairn', 'courser', 'oriel', 'prentice', 'julian', 'lapwing', 'axiom', 'falk', 'margarethe', 'steiner', 'joachim', 'savant', 'whinmoor', 'solberg', 'ingrid', 'tangent', 'reuter', 'annika', 'wehr', 'ferdinand', 'elvet', 'harwick', 'hammerfall']);
 let spell: SpellCorrector | null = null;
 function SPELL(): SpellCorrector {
   if (!spell) {
-    const sources: (RegExp | string)[] = [KESTREL_BASE, CRUISER_BASE, PASSENGER, BORDER, PAIR, COMPARTMENT, SPEECH, ON_SCREEN, ALL_TARGETS, SPEED_SLOW, SPEED_HALF, NEGATED_HOSTILITY, PEACEFUL, ASSERTIVE, ADDRESSEES, ...SYSTEMS.map((x) => x[1]), ...RULES.map((r) => r.test), LEDGER_NAMES, LANTERN_NAMES, PICKET_NAMES, GARDENER_NAMES, COLDWATER_NAMES, EMBER_NAMES, BELL_NAMES, STARFALL_NAMES, CORSAIRS_NAMES, GLASS_NAMES, TRIBUNAL_NAMES, WEATHER_NAMES, HOLLOW_NAMES, GRAVITY_NAMES, NINEFOLD_NAMES, EXODUS_NAMES, SUNDERED_NAMES, HONOUR_NAMES, ORIEL_NAMES, 'shields weapons transporter tractor channel freighter cruiser kestrel position between hostile hail aggressive threatening'];
+    const sources: (RegExp | string)[] = [KESTREL_BASE, CRUISER_BASE, PASSENGER, BORDER, PAIR, COMPARTMENT, SPEECH, ON_SCREEN, ALL_TARGETS, SPEED_SLOW, SPEED_HALF, NEGATED_HOSTILITY, PEACEFUL, ASSERTIVE, ADDRESSEES, ...SYSTEMS.map((x) => x[1]), ...RULES.map((r) => r.test), LEDGER_NAMES, LANTERN_NAMES, PICKET_NAMES, GARDENER_NAMES, COLDWATER_NAMES, EMBER_NAMES, BELL_NAMES, STARFALL_NAMES, CORSAIRS_NAMES, GLASS_NAMES, TRIBUNAL_NAMES, WEATHER_NAMES, HOLLOW_NAMES, GRAVITY_NAMES, NINEFOLD_NAMES, EXODUS_NAMES, SUNDERED_NAMES, HONOUR_NAMES, ORIEL_NAMES, SILENT_NAMES, 'shields weapons transporter tractor channel freighter cruiser kestrel position between hostile hail aggressive threatening'];
     spell = new SpellCorrector(vocabularyFrom(sources));
   }
   return spell;

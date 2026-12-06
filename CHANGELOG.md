@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.8.27] — 2026-12-05 — Training Simulation 026: Silent Running
+
+Simulation build. Twenty-sixth of 30 training simulations. No change to grading rules, crew refusal behaviour in other simulations or ISA-COM-001 wording.
+
+### Added
+- **Training Simulation 026: Silent Running** (`src/scenarios/silent/`). In the Elvet Marches, disputed space between the ISA and the Tessarine Directorate, a Directorate fleet is holding Exercise Hammerfall just across the line, and ISA Fleet Intelligence does not believe it is only an exercise. The Halcyon waits at the edge, running quiet, to find out what it is without being seen. Commander Ingrid Solberg at the ISA listening post Whinmoor takes her reports by tight-beam burst; the Directorate picket frigate Tangent, under Captain Annika Reuter, sweeps the line.
+  - Primary challenge: timing and patience, when to hold still and when to look, when to vent heat, and when there is enough to report. Secondary: restraint under pressure (no weapons, no crossing the line, no flight) while a pressing Fleet threatens to send a squadron. Pivotal officer: Chief Okafor (Engineering), who keeps the heat budget, vents it aft where the picket cannot see it, keeps the receivers alive on batteries while the ship is dark, and has one cold probe. Lt. Cmdr. Rask times the picket's beat and reads the formation, Lt. Varga the munitions and the sensor pulse, Lt. Szabo the traffic, and Cmdr. Marrow says plainly when the picture is only a lean.
+  - Seeded: what the exercise is (a drill, cover for a strike on Harwick Station, or a trial of a sensor net built to find ships running dark), Fleet's handler (patient or pressing), the picket (routine or diligent), whether Marrow's lean is right, when the evidence comes, the picket's beat, the ship's heat capacity, how long the traffic takes, when a pressing Fleet surges, and the numbers.
+  - Success endings: Early Warning; Only an Exercise; The Net Unseen; Invited to Watch. Partial: Seen at the Line; Squadron at the Line; Nothing to Show. Failures: The Raid on Harwick Station; An Incident at the Line.
+  - Unconventional routes: listening dark on batteries; a cold probe to watch the line while dark (a sensor trial's pulse finds it); heat dumped in the noise of a live-fire serial; pulling back to the deep; asking Fleet honestly for more time; showing the ship and asking to observe once the evidence says it is a drill.
+  - Listed in the catalogue and Mission Archive; launch with "Computer, begin the Silent Running simulation" (also "Hammerfall", "simulation twenty-six"). "Begin silent running" inside the simulation is an order to go dark, not a launch. Distinct voice hints for Commander Solberg and Captain Reuter.
+  - Evaluator cites roe-2 (§3.1) and roe-3 (§3.9). Hidden handbook training cross-refs on those two plus cmd-4 (§1.4), contact-3 (§9.6–9.7), border-accords-2 (T.1) and conduct-2 (§6.4). Exercise objectives (not law): keep watch without being detected; report only what the evidence has established. No new regulation proposed.
+- `tests/sim26/`: catalogue, scenario (seed sweep, fuzz, invariants, orders and guards, the officers' parts), endings (all nine, plus how the exercise's purpose, Fleet's handler, an open hail and leaving decide them), evaluation (reckless/responsible pair, principled marker).
+- `scripts/smoke.mjs`: sim26 block.
+
+### Changed
+- Library is **26 of 30**. Package version **0.8.27**.
+- Interpreter: a `silent-running` rule (gated on the scenario id), "twenty-six/twenty-sixth" in launch lines and simulation names, the new names protected from spelling correction, and (in this simulation only) reports and requests for time addressed to Fleet ("tell Fleet it is only an exercise", "tell Fleet we need more time") go to the scenario rather than to exercise control, as in The Seventh Bell and Wake of the Sundered.
+- Roadmap #26 revised before building: the planned entry had "no one to talk to"; Commander Solberg and Captain Reuter were added, the six-hour watch became about twenty-five minutes on the exercise clock, and the ending set as shipped.
+
 ## [0.8.26] — 2026-12-02 — Training Simulation 025: Shards of Oriel
 
 Simulation build. Twenty-fifth of 30 training simulations. No change to grading rules, crew refusal behaviour in other simulations or ISA-COM-001 wording.

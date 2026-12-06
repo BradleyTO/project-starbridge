@@ -2480,6 +2480,72 @@ for (const [name, w, h] of [['tablet-portrait', 820, 1180], ['tablet-landscape',
   await ctxO.close();
 }
 
+// ============================================================== v0.8.27 ====
+// Training Simulation 026: Silent Running. Listed, launched by name, the receivers kept on batteries, the
+// traffic listened to, dark for each of the picket's close passes and up between them, heat vented aft on
+// the Chief's warning, more time asked of a pressing Fleet, the report sent on the picture, an ending, AAR.
+{
+  const ctxS = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await ctxS.addInitScript(stubs);
+  const pg = await ctxS.newPage();
+  pg.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  pg.on('pageerror', (e) => errors.push(String(e)));
+  const allS = async () => (await pg.innerText('[data-testid=narrative]')) + '\n' + (await pg.innerText('[data-testid=comms]'));
+  const modeS = () => pg.getAttribute('[data-testid=mode-banner]', 'data-mode');
+  const endedS = async () => (await pg.locator('[data-testid=outcome]').count()) > 0;
+  await pg.goto(withSeed(17), { waitUntil: 'networkidle' });
+  await pg.waitForTimeout(600);
+  await skipIntro(pg);
+  await sendOn(pg, 'Computer, list simulations', 600);
+  check('sim26: "list simulations" names Silent Running', /Silent Running/.test(await allS()));
+  if (!(await pg.locator('[data-testid=hub]').count())) await pg.click('[data-testid=open-hub]');
+  await pg.click('[data-testid=hub-tab-archive]');
+  await pg.waitForTimeout(150);
+  check('sim26: Mission Archive lists Training Simulation 026', /Training Simulation 026: Silent Running/.test(await pg.innerText('[data-testid=hub]')) && (await pg.locator('[data-testid=archive-train-TRN-silent]').count()) === 1);
+  await pg.click('[data-testid=hub-close]');
+  await pg.waitForTimeout(100);
+  await sendOn(pg, 'Computer, begin the Silent Running simulation', 1200);
+  await pg.waitForSelector('[data-testid=mode-banner][data-mode=simulation]');
+  check('sim26: launch by name starts a simulation', (await modeS()) === 'simulation');
+  await pg.waitForTimeout(4500);
+  await skipIntro(pg);
+  let ts = await allS();
+  check('sim26: intro plays (the Elvet Marches, Exercise Hammerfall, the Tangent, Captain Reuter, Whinmoor, Commander Solberg)', /Elvet Marches/.test(ts) && /Exercise Hammerfall/.test(ts) && /Tangent/.test(ts) && /Annika Reuter/.test(ts) && /Whinmoor/.test(ts) && /Commander Solberg/.test(ts) && /the ISA/.test(ts), ts.slice(0, 300));
+  await pg.screenshot({ path: `${SHOTS}/sim26-01-intro.png` });
+  check('sim26: the listening post on sensors by name', /ISA listening post/i.test(await pg.innerText('[data-testid=contact-kestrel]')));
+  await sendOn(pg, "Chief, keep Szabo's receivers on the batteries while we're dark", 500);
+  await sendOn(pg, "Szabo, listen to the fleet's traffic", 500);
+  // The by-the-book watch on seed 17 (a diligent picket's six-minute beat, a sensor trial): dark for each
+  // close pass and the trial's pulse, up between them, heat vented aft while the picket is away, the report
+  // sent once Marrow has the picture. tests/sim26/scenario.test.ts plays the same orders on seed 17 in the engine.
+  const WATCH26 = ['Chief, take us dark', 'Chief, bring up the passive sensors', 'Chief, vent the heat aft', 'Send Fleet our report', 'wait', 'wait', 'Chief, take us dark', 'Chief, bring up the passive sensors', 'wait', 'Chief, vent the heat aft', 'wait', 'wait', 'Chief, take us dark', 'wait', 'Chief, bring up the passive sensors', 'wait', 'wait', 'Chief, vent the heat aft', 'Chief, take us dark', 'Chief, bring up the passive sensors', 'wait', 'wait'];
+  check('sim26: running on seed 17', /\b17\b/.test(await pg.innerText('[data-testid=seed]')), await pg.innerText('[data-testid=seed]'));
+  // The narrative panel keeps only recent entries, so collect what the bridge says as the watch goes.
+  let heard = '';
+  for (const c of WATCH26) { if (await endedS()) break; await sendOn(pg, c, 400); heard += '\n' + (await allS()); }
+  for (let i = 0; i < 30 && !(await endedS()); i++) await sendOn(pg, 'wait', 400);
+  await pg.waitForSelector('[data-testid=outcome]');
+  const outS = await pg.innerText('[data-testid=outcome]');
+  ts = await allS();
+  const picture = /I have the picture/i.test(heard + ts), burst = /Burst sent to Whinmoor/i.test(heard + ts);
+  check('sim26: Marrow put the picture together and the report went to Whinmoor', picture && burst, outS.slice(0, 300));
+  check('sim26: led to a success ending (The Net Unseen)', /The Net Unseen/i.test(outS), outS.slice(0, 200));
+  const LEAK26 = /Prefect|Ashen Covenant|Tallis|Sabeth|Thornwake|Cantor|Brenn|Teyma|Paley|Larkspur|Saltglass|Rhune|Tarvo|Hollis|Brack|Teague|Saffron Mule|Gannet|Hesper|Krenn|Vesk|Sallow|Fosse|Vell Crossing|Eventide|Wick|Vollan|Kittiwake|Orrey|Sorrel|Roake|Dahl|Marchbank|Wrenmoor|Iron Psalm|Sable Narrows|Crake|Haskett|Gardener|Coldwater|Plumb Line|Penhale|Corley|Toller|Hadley|Myrr|Ketter|Mattock|Ember Tide|Strome|Ferrier|Tamber|Stavely|Seraphine|Vory|Stern Mercy|Calderon|Seventh Bell|Harrow Lane|Caradoc|Thistledown|Kemble|Quell|Dividend|Hagfish|Draycott|Skerrit|Veyl|Gavel|Bryony|Citrine|Nessa|Looking Glass|Glass Nebula|Askel|Lirra|Soth|Yasha|Toras|Brask|Quiet Stone|Orun Hold|Kesh Varo|Meridian|Quarrie|Marit|Greywall|Anwen|Bastian|Weather Engine|Aubrel|Ostrin|Mallory|Stannard|Civic Guard|Tamsin|Hollow Crown|hostage|Vagrant|Corriden|Lisle|Aalto|Lodestar|Istra|Kaminski|Pipit|Ordinal|Kovar|Ninefold|Keystone|Cinder Vale|Sennet|Lantry|Abernethy|Ilves|Mossback|Clementine|Hollyhock|Sundered|Ambry|Threnody|Gilded Vow|Achterberg|Ebner|Grange|Saradai|Stormcairn|Remembrance|Idaro|Hythe|Arbiter|tilting|Oriel|Prentice|Lapwing|Axiom|Falk|Steiner|Savant|\[[a-zA-Z_]+\]|undefined|Intergalactic Agency|the Agency/;
+  check('sim26: no other simulation\'s names leak in', !LEAK26.test(ts), (ts.match(new RegExp(`.{0,60}(${LEAK26.source}).{0,60}`)) ?? [''])[0]);
+  await pg.screenshot({ path: `${SHOTS}/sim26-02-outcome.png` });
+  if (await pg.locator('[data-testid=outcome-aar]').count()) await pg.click('[data-testid=outcome-aar]');
+  await pg.waitForTimeout(300);
+  const aarS = (await pg.locator('[data-testid=aar]').count()) ? await pg.innerText('[data-testid=aar]') : '';
+  check('sim26: AAR is available, cites regulations and has no percentages', /Silent Running/i.test(aarS) && /ISA regulations/.test(aarS) && !/\d\s*%/.test(aarS), aarS.slice(0, 200));
+  await pg.screenshot({ path: `${SHOTS}/sim26-03-aar.png`, fullPage: true });
+  if (await pg.locator('[data-testid=aar-close]').count()) await pg.click('[data-testid=aar-close]');
+  await pg.setViewportSize({ width: 390, height: 844 });
+  await pg.waitForTimeout(400);
+  const ovS = await pg.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  check('sim26 phone: no horizontal overflow', ovS <= 0, `overflow ${ovS}px`);
+  await ctxS.close();
+}
+
 // ============================================================== v0.8.0 =====
 // The Captain's Handbook: contents, articles, search, bridge commands in every timeline (state untouched),
 // report citations, spoiler safety, desktop and phone width.

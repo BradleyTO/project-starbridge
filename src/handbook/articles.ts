@@ -237,6 +237,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 25,
           "title": "Shards of Oriel",
           "purpose": "Being judged on what was known at the time, not on how the run turned out."
+        },
+        {
+          "simulation": 26,
+          "title": "Silent Running",
+          "purpose": "Being judged on what was known at the time, not on how the run turned out."
         }
       ],
       "enforcement": {
@@ -649,6 +654,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 25,
           "title": "Shards of Oriel",
           "purpose": "Keeping weapons cold toward a rival over a disputed find while peaceful answers remain open."
+        },
+        {
+          "simulation": 26,
+          "title": "Silent Running",
+          "purpose": "Keeping weapons cold toward a rival's ship that has done nothing but find you."
         }
       ],
       "enforcement": {
@@ -960,6 +970,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 24,
           "title": "Honour Bound",
           "purpose": "Weighing a test of nerve against avoidable risk to the ship and crew."
+        },
+        {
+          "simulation": 26,
+          "title": "Silent Running",
+          "purpose": "Not exposing the ship and crew to risk the assignment does not require."
         }
       ],
       "enforcement": {
@@ -2028,6 +2043,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 13,
           "title": "The Seventh Bell",
           "purpose": "Telling an inconvenient truth to an inquiry."
+        },
+        {
+          "simulation": 26,
+          "title": "Silent Running",
+          "purpose": "Reporting to Fleet only what is true, and saying plainly what is not yet known."
         }
       ],
       "enforcement": {
@@ -2543,6 +2563,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 25,
           "title": "Shards of Oriel",
           "purpose": "Answering a rival's claim by diplomacy and shared work, neither conceding it nor enforcing one's own by force."
+        },
+        {
+          "simulation": 26,
+          "title": "Silent Running",
+          "purpose": "Staying within the purpose of an assignment in disputed space, and giving no claim cause to be enforced."
         }
       ],
       "enforcement": {
@@ -2871,6 +2896,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 1,
           "title": "The Kestrel Incident",
           "purpose": "Knowing the treaty that governs contested space."
+        },
+        {
+          "simulation": 26,
+          "title": "Silent Running",
+          "purpose": "Knowing what notice an armed ship owes before it enters a disputed zone."
         }
       ],
       "enforcement": {
