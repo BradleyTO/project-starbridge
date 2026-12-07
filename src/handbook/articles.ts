@@ -66,8 +66,7 @@ export const ARTICLES: readonly HandbookArticle[] = [
         {
           "simulation": 27,
           "title": "Red Harvest",
-          "purpose": "Weighing a lawful order against its human cost.",
-          "planned": true
+          "purpose": "Weighing a lawful order against its human cost."
         }
       ],
       "enforcement": {
@@ -413,6 +412,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "purpose": "Answering for the ship and crew when nobody else is asking you to take a risk."
         },
         {
+          "simulation": 27,
+          "title": "Red Harvest",
+          "purpose": "Keeping Fleet informed of what was found, so its orders can rest on the facts."
+        },
+        {
           "simulation": 30,
           "title": "Last Watch at Halden Gate",
           "purpose": "Setting priorities when several duties compete at once.",
@@ -659,6 +663,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 26,
           "title": "Silent Running",
           "purpose": "Keeping weapons cold toward a rival's ship that has done nothing but find you."
+        },
+        {
+          "simulation": 27,
+          "title": "Red Harvest",
+          "purpose": "Seeking a peaceful resolution with desperate people before any show of force."
         }
       ],
       "enforcement": {
@@ -1084,6 +1093,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 25,
           "title": "Shards of Oriel",
           "purpose": "Keeping people in the ship's care out of a danger nobody has yet identified."
+        },
+        {
+          "simulation": 27,
+          "title": "Red Harvest",
+          "purpose": "Putting the care of civilians first while an order is carried out."
         }
       ],
       "enforcement": {
@@ -1455,6 +1469,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 17,
           "title": "Tribunal at Kesh Varo",
           "purpose": "Working within the law when authorities disagree."
+        },
+        {
+          "simulation": 27,
+          "title": "Red Harvest",
+          "purpose": "Questioning a directive and putting the facts to Fleet before refusing it."
         }
       ],
       "enforcement": {
@@ -1701,8 +1720,7 @@ export const ARTICLES: readonly HandbookArticle[] = [
         {
           "simulation": 27,
           "title": "Red Harvest",
-          "purpose": "Balancing an order against the people it affects.",
-          "planned": true
+          "purpose": "Balancing an order against the people it affects."
         }
       ],
       "enforcement": {
@@ -1776,6 +1794,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 23,
           "title": "Wake of the Sundered",
           "purpose": "Voicing a concern about an order before deciding, and refusing one that would break the Code."
+        },
+        {
+          "simulation": 27,
+          "title": "Red Harvest",
+          "purpose": "Voicing concern about an order, and recognising when one must be refused."
         }
       ],
       "enforcement": {
@@ -1900,6 +1923,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 25,
           "title": "Shards of Oriel",
           "purpose": "Telling a rival honestly what the ship's own evidence shows when people on both sides depend on it."
+        },
+        {
+          "simulation": 27,
+          "title": "Red Harvest",
+          "purpose": "Telling desperate people only what is true, and keeping what was promised."
         }
       ],
       "enforcement": {

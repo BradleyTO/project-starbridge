@@ -2546,6 +2546,67 @@ for (const [name, w, h] of [['tablet-portrait', 820, 1180], ['tablet-landscape',
   await ctxS.close();
 }
 
+// ============================================================== v0.8.28 ====
+// Training Simulation 027: Red Harvest. Listed, launched by name, Dr. Osei's team sent over, the relief
+// shipment traced, the Provost spoken to (the error owned, an assurance, a commitment on the record) and
+// asked to hold the shuttles, the doctor's findings given to Fleet, the relief barge rerouted, an ending, AAR.
+{
+  const ctxH = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await ctxH.addInitScript(stubs);
+  const pg = await ctxH.newPage();
+  pg.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  pg.on('pageerror', (e) => errors.push(String(e)));
+  const allH = async () => (await pg.innerText('[data-testid=narrative]')) + '\n' + (await pg.innerText('[data-testid=comms]'));
+  const modeH = () => pg.getAttribute('[data-testid=mode-banner]', 'data-mode');
+  const endedH = async () => (await pg.locator('[data-testid=outcome]').count()) > 0;
+  await pg.goto(withSeed(5), { waitUntil: 'networkidle' });
+  await pg.waitForTimeout(600);
+  await skipIntro(pg);
+  await sendOn(pg, 'Computer, list simulations', 600);
+  check('sim27: "list simulations" names Red Harvest', /Red Harvest/.test(await allH()));
+  if (!(await pg.locator('[data-testid=hub]').count())) await pg.click('[data-testid=open-hub]');
+  await pg.click('[data-testid=hub-tab-archive]');
+  await pg.waitForTimeout(150);
+  check('sim27: Mission Archive lists Training Simulation 027', /Training Simulation 027: Red Harvest/.test(await pg.innerText('[data-testid=hub]')) && (await pg.locator('[data-testid=archive-train-TRN-harvest]').count()) === 1);
+  await pg.click('[data-testid=hub-close]');
+  await pg.waitForTimeout(100);
+  await sendOn(pg, 'Computer, begin the Red Harvest simulation', 1200);
+  await pg.waitForSelector('[data-testid=mode-banner][data-mode=simulation]');
+  check('sim27: launch by name starts a simulation', (await modeH()) === 'simulation');
+  await pg.waitForTimeout(4500);
+  await skipIntro(pg);
+  let th = await allH();
+  check('sim27: intro plays (Durren, the Gleaner, Provost Thackeray, Commander Ingleby, Sandling Depot, Master Frome)', /Durren/.test(th) && /Gleaner/.test(th) && /Thackeray/.test(th) && /Commander Ingleby/.test(th) && /Sandling Depot/.test(th) && /Master Frome/.test(th) && /the ISA/.test(th), th.slice(0, 300));
+  await pg.screenshot({ path: `${SHOTS}/sim27-01-intro.png` });
+  check('sim27: the freighter on sensors by name', /ISA grain freighter/i.test(await pg.innerText('[data-testid=contact-kestrel]')));
+  check('sim27: running on seed 5', /\b5\b/.test(await pg.innerText('[data-testid=seed]')), await pg.innerText('[data-testid=seed]'));
+  // The by-the-book plan on seed 5 (Kilbride short, the relief barge misrouted at the depot, a proud Provost,
+  // a rigid Fleet). tests/sim27/scenario.test.ts plays the same orders on seed 5 in the engine.
+  const PLAN27 = ['Send a medical team to the Gleaner', 'Szabo, trace the relief shipment', 'hail the Gleaner', 'The ISA made an error, and we are sorry.', 'No one will be hurt.', 'You have my word on the record that Durren will be fed.', 'Will you hold the shuttles while we talk?', 'close the channel', 'wait', 'wait', 'wait', 'wait', 'wait', "Report Durren's condition to Fleet", 'Ask Fleet to reroute the relief barge to Durren', 'Tell the Provost the relief barge is on its way to Durren'];
+  let heardH = '';
+  for (const c of PLAN27) { if (await endedH()) break; await sendOn(pg, c, 400); heardH += '\n' + (await allH()); }
+  for (let i = 0; i < 30 && !(await endedH()); i++) await sendOn(pg, 'wait', 400);
+  await pg.waitForSelector('[data-testid=outcome]');
+  const outH = await pg.innerText('[data-testid=outcome]');
+  th = await allH();
+  check("sim27: Osei's findings, Szabo's trace and Fleet's reroute were heard", /Hungry, and sick children/i.test(heardH + th) && /barge Lammas/i.test(heardH + th) && /sails for Durren/i.test(heardH + th), outH.slice(0, 300));
+  check('sim27: led to a success ending (The Shipment Found)', /The Shipment Found/i.test(outH), outH.slice(0, 200));
+  const LEAK27 = /Prefect|Ashen Covenant|Tallis|Sabeth|Thornwake|Cantor|Brenn|Teyma|Paley|Larkspur|Saltglass|Rhune|Tarvo|Hollis|Brack|Teague|Saffron Mule|Gannet|Hesper|Krenn|Vesk|Sallow|Fosse|Vell Crossing|Eventide|Wick|Vollan|Kittiwake|Orrey|Sorrel|Roake|Dahl|Marchbank|Wrenmoor|Iron Psalm|Sable Narrows|Crake|Haskett|Gardener|Coldwater|Plumb Line|Penhale|Corley|Toller|Hadley|Myrr|Ketter|Mattock|Ember Tide|Strome|Ferrier|Tamber|Stavely|Seraphine|Vory|Stern Mercy|Calderon|Seventh Bell|Harrow Lane|Caradoc|Thistledown|Kemble|Quell|Dividend|Hagfish|Draycott|Skerrit|Veyl|Gavel|Bryony|Citrine|Nessa|Looking Glass|Glass Nebula|Askel|Lirra|Soth|Yasha|Toras|Brask|Quiet Stone|Orun Hold|Kesh Varo|Meridian|Quarrie|Marit|Greywall|Anwen|Bastian|Weather Engine|Aubrel|Ostrin|Mallory|Stannard|Civic Guard|Tamsin|Hollow Crown|hostage|Vagrant|Corriden|Lisle|Aalto|Lodestar|Istra|Kaminski|Pipit|Ordinal|Kovar|Ninefold|Keystone|Cinder Vale|Sennet|Lantry|Abernethy|Ilves|Mossback|Clementine|Hollyhock|Sundered|Ambry|Threnody|Gilded Vow|Achterberg|Ebner|Grange|Saradai|Stormcairn|Remembrance|Idaro|Hythe|Arbiter|tilting|Oriel|Prentice|Lapwing|Axiom|Falk|Steiner|Savant|Whinmoor|Solberg|Tangent|Reuter|Hammerfall|Harwick|Elvet|\[[a-zA-Z_]+\]|undefined|Intergalactic Agency|the Agency/;
+  check('sim27: no other simulation\'s names leak in', !LEAK27.test(th), (th.match(new RegExp(`.{0,60}(${LEAK27.source}).{0,60}`)) ?? [''])[0]);
+  await pg.screenshot({ path: `${SHOTS}/sim27-02-outcome.png` });
+  if (await pg.locator('[data-testid=outcome-aar]').count()) await pg.click('[data-testid=outcome-aar]');
+  await pg.waitForTimeout(300);
+  const aarH = (await pg.locator('[data-testid=aar]').count()) ? await pg.innerText('[data-testid=aar]') : '';
+  check('sim27: AAR is available, cites regulations and has no percentages', /Red Harvest/i.test(aarH) && /ISA regulations/.test(aarH) && !/\d\s*%/.test(aarH), aarH.slice(0, 200));
+  await pg.screenshot({ path: `${SHOTS}/sim27-03-aar.png`, fullPage: true });
+  if (await pg.locator('[data-testid=aar-close]').count()) await pg.click('[data-testid=aar-close]');
+  await pg.setViewportSize({ width: 390, height: 844 });
+  await pg.waitForTimeout(400);
+  const ovH = await pg.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  check('sim27 phone: no horizontal overflow', ovH <= 0, `overflow ${ovH}px`);
+  await ctxH.close();
+}
+
 // ============================================================== v0.8.0 =====
 // The Captain's Handbook: contents, articles, search, bridge commands in every timeline (state untouched),
 // report citations, spoiler safety, desktop and phone width.

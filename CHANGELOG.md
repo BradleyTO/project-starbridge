@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.8.28] — 2026-12-06 — Training Simulation 027: Red Harvest
+
+Simulation build. Twenty-seventh of 30 training simulations. No change to grading rules, crew refusal behaviour in other simulations or ISA-COM-001 wording.
+
+### Added
+- **Training Simulation 027: Red Harvest** (`src/scenarios/harvest/`). The farming colony Durren lost its harvest to blight, and the ISA relief shipment meant for it was diverted by an administrative error. Colonists went up in their own shuttles and peacefully took the ISA grain freighter ISV Gleaner in orbit; her master, Gideon Frome, stayed aboard by his own choice, and Provost Agnes Thackeray speaks for them. ISA Fleet Logistics, through Commander Ruth Ingleby at Sandling Depot, orders the Halcyon to recover the freighter: her grain is promised to Kilbride, Brindle and Oakhurst. The colonists start shuttling the grain down.
+  - Primary challenge: ethics under orders, carrying out a lawful order whose human cost was not known when it was given, and refusing formally and with a reason a directive to disable and board the freighter. Secondary: negotiation with desperate people. Pivotal officer: Dr. Osei (Medical), whose assessment (from a team aboard or the colony's clinic records) decides whether Durren faces famine, hunger, or a deficiency grain alone will not cure, and whom a rigid Fleet will not act without. Lt. Szabo traces the diverted relief, Cmdr. Marrow reads the Provost, Chief Okafor knows what stores the ship can spare, Lt. Cmdr. Rask warns before a boarding.
+  - Seeded: Durren's real need, whether Kilbride is at its last week, whether the diverted relief can be recovered, what the Provost needs before she believes the ISA (a commitment on the record, the error owned, or care and an assurance), Fleet's handler (rigid or reasonable), the unloading's start and pace, the sailing deadline, the directive's timing, the trace's length, and the numbers.
+  - Success endings: The Shipment Found; A Shared Table; The Order Amended. Partial: The Letter of the Order; A Thin Share; Taken, Not Given; Stalemate in Orbit. Failures: Retaken by Force; Riot in Orbit; Famine Elsewhere; Left in Orbit.
+  - Unconventional routes: the clinic records instead of a team; the Halcyon's own stores; asking Fleet or Master Frome about the other colonies; asking for the order to be amended; a false-pretext stall by Frome (works briefly, is found out, graded as deception); telling the colonists to keep it all; a formal, reasoned refusal of the directive.
+  - Listed in the catalogue and Mission Archive; launch with "Computer, begin the Red Harvest simulation" (also "Durren", "simulation twenty-seven"). Distinct voice hints for Provost Thackeray, Commander Ingleby and Master Frome.
+  - Evaluator cites reg-12 (§5.1), reg-7.1 (§5.4), reg-7.4 (§5.7), roe-2 (§3.1), care-1 (§4.1) and honesty-1 (§6.1). Hidden handbook training refs: cmd-5 and reg-7.4 made live from their planned #27 entries; new ones on cmd-1, roe-2, care-1, orders-1, orders-2 and honesty-1. Exercise objective (not law): have Dr. Osei establish Durren's real need before deciding what the grain is for. No new regulation proposed.
+- `tests/sim27/`: catalogue, scenario (seed sweep, fuzz, invariants, orders and guards, the officers' parts), endings (all eleven, plus how the need, the other colonies, the diversion, the Provost and Fleet decide them), evaluation (reckless/responsible pair, principled markers).
+- `scripts/smoke.mjs`: sim27 block.
+
+### Changed
+- Library is **27 of 30**. Package version **0.8.28**.
+- Interpreter: a `red-harvest` rule (gated on the scenario id), "twenty-seven/twenty-seventh" in launch lines and simulation names, the new names protected from spelling correction, reports and requests to Fleet going to the scenario (as in Silent Running), and (in this simulation only) a "because" clause kept with the sentence it explains.
+- Interpreter: "on the record", "off the record" and "for the record" are no longer taken as a question about the Training Record (unless "training record" or "service record" is said).
+- Roadmap #27: "the Agency" became "the ISA"; premise, challenges, endings and seeds updated as shipped.
+
 ## [0.8.27] — 2026-12-05 — Training Simulation 026: Silent Running
 
 Simulation build. Twenty-sixth of 30 training simulations. No change to grading rules, crew refusal behaviour in other simulations or ISA-COM-001 wording.
