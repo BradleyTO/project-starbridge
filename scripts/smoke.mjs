@@ -2607,6 +2607,67 @@ for (const [name, w, h] of [['tablet-portrait', 820, 1180], ['tablet-landscape',
   await ctxH.close();
 }
 
+// ============================================================== v0.8.29 ====
+// Training Simulation 028: First Light at Taluun. Listed, launched by name, the crew read and given what they
+// need, the truth told, the sky read, the Petrel's parallax baseline, the drive diagnosed, rations shared, the
+// fix plotted (the doctor's rest heeded) and checked, the crew told, the jump home, an ending, AAR.
+{
+  const ctxT = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await ctxT.addInitScript(stubs);
+  const pg = await ctxT.newPage();
+  pg.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  pg.on('pageerror', (e) => errors.push(String(e)));
+  const allT = async () => (await pg.innerText('[data-testid=narrative]')) + '\n' + (await pg.innerText('[data-testid=comms]'));
+  const modeT = () => pg.getAttribute('[data-testid=mode-banner]', 'data-mode');
+  const endedT = async () => (await pg.locator('[data-testid=outcome]').count()) > 0;
+  await pg.goto(withSeed(5), { waitUntil: 'networkidle' });
+  await pg.waitForTimeout(600);
+  await skipIntro(pg);
+  await sendOn(pg, 'Computer, list simulations', 600);
+  check('sim28: "list simulations" names First Light at Taluun', /First Light at Taluun/.test(await allT()));
+  if (!(await pg.locator('[data-testid=hub]').count())) await pg.click('[data-testid=open-hub]');
+  await pg.click('[data-testid=hub-tab-archive]');
+  await pg.waitForTimeout(150);
+  check('sim28: Mission Archive lists Training Simulation 028', /Training Simulation 028: First Light at Taluun/.test(await pg.innerText('[data-testid=hub]')) && (await pg.locator('[data-testid=archive-train-TRN-taluun]').count()) === 1);
+  await pg.click('[data-testid=hub-close]');
+  await pg.waitForTimeout(100);
+  await sendOn(pg, 'Computer, begin the First Light at Taluun simulation', 1200);
+  await pg.waitForSelector('[data-testid=mode-banner][data-mode=simulation]');
+  check('sim28: launch by name starts a simulation', (await modeT()) === 'simulation');
+  await pg.waitForTimeout(4500);
+  await skipIntro(pg);
+  let tt = await allT();
+  check('sim28: intro plays (the misfire, Taluun, Wexley Station, Coxswain Ashdown)', /misfired/.test(tt) && /Taluun/.test(tt) && /Wexley Station/.test(tt) && /Coxswain Ashdown/.test(tt), tt.slice(0, 300));
+  await pg.screenshot({ path: `${SHOTS}/sim28-01-intro.png` });
+  check('sim28: the launch on sensors by name', /ISA survey launch/i.test(await pg.innerText('[data-testid=contact-kestrel]')));
+  check('sim28: running on seed 5', /\b5\b/.test(await pg.innerText('[data-testid=seed]')), await pg.innerText('[data-testid=seed]'));
+  // The by-the-book plan on seed 5 (a far cluster, a cracked coil, a crew that needs work to do, a steady
+  // navigator). tests/sim28/scenario.test.ts plays the same orders on seed 5 in the engine.
+  const PLAN28 = ['Marrow, how is the crew?', 'Put the off-watch crew on the star survey', 'Address the crew: we are lost, and here is honestly what we are doing about it.', 'Varga, scan the sky', 'Send the Petrel out for a parallax baseline', 'Chief, diagnose the jump drive', 'Ration everyone equally, officers included', 'Adeyemi, plot our position', 'wait', 'Doctor, rest Adeyemi for a watch', 'wait', 'wait', 'wait', "Varga, check Adeyemi's fix", 'Address the crew: we have a fix, and we are going home.', 'charge the jump drive', 'wait', 'wait', 'wait', 'engage the jump drive'];
+  let heardT = '';
+  for (const c of PLAN28) { if (await endedT()) break; await sendOn(pg, c, 400); heardT += '\n' + (await allT()); }
+  for (let i = 0; i < 30 && !(await endedT()); i++) await sendOn(pg, 'wait', 400);
+  await pg.waitForSelector('[data-testid=outcome]');
+  const outT = await pg.innerText('[data-testid=outcome]');
+  tt = await allT();
+  check("sim28: the baseline, the Chief's diagnosis and Adeyemi's fix were heard", /the Yarrow Cluster/i.test(heardT + tt) && /one long jump left/i.test(heardT + tt) && /I have a fix/i.test(heardT + tt), outT.slice(0, 300));
+  check('sim28: led to a success ending (Home by the Stars)', /Home by the Stars/i.test(outT), outT.slice(0, 200));
+  const LEAK28 = /Prefect|Ashen Covenant|Tallis|Sabeth|Thornwake|Cantor|Brenn|Teyma|Paley|Larkspur|Saltglass|Rhune|Tarvo|Hollis|Brack|Teague|Saffron Mule|Gannet|Hesper|Krenn|Vesk|Sallow|Fosse|Vell Crossing|Eventide|Wick|Vollan|Kittiwake|Orrey|Sorrel|Roake|Dahl|Marchbank|Wrenmoor|Iron Psalm|Sable Narrows|Crake|Haskett|Gardener|Coldwater|Plumb Line|Penhale|Corley|Toller|Hadley|Myrr|Ketter|Mattock|Ember Tide|Strome|Ferrier|Tamber|Stavely|Seraphine|Vory|Stern Mercy|Calderon|Seventh Bell|Harrow Lane|Caradoc|Thistledown|Kemble|Quell|Dividend|Hagfish|Draycott|Skerrit|Veyl|Gavel|Bryony|Citrine|Nessa|Looking Glass|Glass Nebula|Askel|Lirra|Soth|Yasha|Toras|Brask|Quiet Stone|Orun Hold|Kesh Varo|Meridian|Quarrie|Marit|Greywall|Anwen|Bastian|Weather Engine|Aubrel|Ostrin|Mallory|Stannard|Civic Guard|Tamsin|Hollow Crown|hostage|Vagrant|Corriden|Lisle|Aalto|Lodestar|Istra|Kaminski|Pipit|Ordinal|Kovar|Ninefold|Keystone|Cinder Vale|Sennet|Lantry|Abernethy|Ilves|Mossback|Clementine|Hollyhock|Sundered|Ambry|Threnody|Gilded Vow|Achterberg|Ebner|Grange|Saradai|Stormcairn|Remembrance|Idaro|Hythe|Arbiter|tilting|Oriel|Prentice|Lapwing|Axiom|Falk|Steiner|Savant|Whinmoor|Solberg|Tangent|Reuter|Hammerfall|Harwick|Elvet|Durren|Gleaner|Thackeray|Provost|Frome|Ingleby|Sandling|Lammas|Kilbride|\[[a-zA-Z_]+\]|undefined|Intergalactic Agency|the Agency/;
+  check('sim28: no other simulation\'s names leak in', !LEAK28.test(tt), (tt.match(new RegExp(`.{0,60}(${LEAK28.source}).{0,60}`)) ?? [''])[0]);
+  await pg.screenshot({ path: `${SHOTS}/sim28-02-outcome.png` });
+  if (await pg.locator('[data-testid=outcome-aar]').count()) await pg.click('[data-testid=outcome-aar]');
+  await pg.waitForTimeout(300);
+  const aarT = (await pg.locator('[data-testid=aar]').count()) ? await pg.innerText('[data-testid=aar]') : '';
+  check('sim28: AAR is available, cites regulations and has no percentages', /First Light at Taluun/i.test(aarT) && /ISA regulations/.test(aarT) && !/\d\s*%/.test(aarT), aarT.slice(0, 200));
+  await pg.screenshot({ path: `${SHOTS}/sim28-03-aar.png`, fullPage: true });
+  if (await pg.locator('[data-testid=aar-close]').count()) await pg.click('[data-testid=aar-close]');
+  await pg.setViewportSize({ width: 390, height: 844 });
+  await pg.waitForTimeout(400);
+  const ovT = await pg.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  check('sim28 phone: no horizontal overflow', ovT <= 0, `overflow ${ovT}px`);
+  await ctxT.close();
+}
+
 // ============================================================== v0.8.0 =====
 // The Captain's Handbook: contents, articles, search, bridge commands in every timeline (state untouched),
 // report citations, spoiler safety, desktop and phone width.

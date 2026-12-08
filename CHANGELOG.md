@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.8.29] — 2026-12-07 — Training Simulation 028: First Light at Taluun
+
+Simulation build. Twenty-eighth of 30 training simulations. No change to grading rules, crew refusal behaviour in other simulations or ISA-COM-001 wording.
+
+### Added
+- **Training Simulation 028: First Light at Taluun** (`src/scenarios/taluun/`). A jump drive misfire throws the Halcyon somewhere no chart has ever been, beside a dim orange star the crew call Taluun. The damaged navigation computer insists, wrongly, that she is at the planned exit near Wexley Station. Nobody is hostile and nobody is coming until asked: the way home has to be read from the sky, the drive's damage found, and two hundred frightened people kept together while it is done.
+  - Primary challenge: crew leadership, keeping morale and discipline while lost (the crew's need, the truth or a lie, the ration cut, a brawl in the mess, a properly raised petition to jump on the computer's position). Secondary: deduction, fixing the position from the sky. Pivotal officer: Ens. Adeyemi (Helm/Navigation), who plots the fix by hand, may know the reference by eye, and on some seeds must first be steadied; Dr. Osei may ask to rest him partway through.
+  - Seeded: the recognisable reference (a carbon star named by Varga's spectrum, a double known by Adeyemi's eye, or a far cluster that needs the launch Petrel's parallax baseline), the drive (sound, drifting, or a cracked coil with one jump left), how far a call can reach, what the crew most needs, whether the navigator is shaken, whether the launch's pilot asks to go past the line, the crew's starting state and wear, the clocks for every piece of work and every crew event, and the numbers.
+  - Success endings: Home by the Stars; The Measured Leap; The Answered Call. Partial: Home at a Cost; Holding at Taluun. Failures: Further into the Dark; The Ship Divided; Lost for Good.
+  - Unconventional routes: Adeyemi's eye instead of the instruments; the launch as a relay for the call, or the transmitter boosted through the jump coils; the star logged by the crew's own name; the off-watch crew put on the star survey; the petition answered with the reason the computer is wrong, or withdrawn when the crew is told of a real fix.
+  - Listed in the catalogue and Mission Archive; launch with "Computer, begin the First Light at Taluun simulation" (also "Taluun", "simulation twenty-eight"). Distinct voice hints for Lt. Saskia Hartwell (the Petrel), Captain Mateus Quintero (ISV Heron) and Coxswain Halvard Ashdown.
+  - Evaluator cites roe-3 (§3.9), care-2 (§4.2) and honesty-1 (§6.1). Hidden handbook training refs on cmd-1, cmd-6, roe-3, care-2, honesty-1, orders-1, custody-1 and health-2. Exercise objective (not law): keep the crew told the truth about where the ship stands. A regulation on keeping the crew informed in an emergency is proposed for Brad in the roadmap, not added.
+- `tests/sim28/`: catalogue, scenario (seed sweep, fuzz, invariants, orders and guards, the officers' parts), endings (all eight, plus how the sky, the drive, the reach and the doctor decide them), evaluation (reckless/responsible pair, principled marker).
+- `scripts/smoke.mjs`: sim28 block.
+
+### Changed
+- Library is **28 of 30**. Package version **0.8.29**.
+- Interpreter: a `first-light` rule (gated on the scenario id), "twenty-eight/twenty-eighth" in launch lines and simulation names, the new names protected from spelling correction, calls for help and position reports to Fleet going to the scenario, and (in this simulation only) an address to the crew kept as one address, a reason kept with its order, and "Coxswain, …" / "Petrel, …" kept as one line.
+- Roadmap #28: premise, challenges, endings, seeds, cites, proposed regulation and naming notes as shipped.
+
 ## [0.8.28] — 2026-12-06 — Training Simulation 027: Red Harvest
 
 Simulation build. Twenty-seventh of 30 training simulations. No change to grading rules, crew refusal behaviour in other simulations or ISA-COM-001 wording.

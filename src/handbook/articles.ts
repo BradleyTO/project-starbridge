@@ -417,6 +417,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "purpose": "Keeping Fleet informed of what was found, so its orders can rest on the facts."
         },
         {
+          "simulation": 28,
+          "title": "First Light at Taluun",
+          "purpose": "Keeping command, and the people under it, together when the ship is in trouble."
+        },
+        {
           "simulation": 30,
           "title": "Last Watch at Halden Gate",
           "purpose": "Setting priorities when several duties compete at once.",
@@ -984,6 +989,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 26,
           "title": "Silent Running",
           "purpose": "Not exposing the ship and crew to risk the assignment does not require."
+        },
+        {
+          "simulation": 28,
+          "title": "First Light at Taluun",
+          "purpose": "Refusing to stake the ship on a position nobody can vouch for."
         }
       ],
       "enforcement": {
@@ -1202,6 +1212,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 23,
           "title": "Wake of the Sundered",
           "purpose": "Not sending a team into a hazard that has not been contained."
+        },
+        {
+          "simulation": 28,
+          "title": "First Light at Taluun",
+          "purpose": "Weighing a better result against the safety of a small crew sent out for it."
         }
       ],
       "enforcement": {
@@ -1799,6 +1814,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 27,
           "title": "Red Harvest",
           "purpose": "Voicing concern about an order, and recognising when one must be refused."
+        },
+        {
+          "simulation": 28,
+          "title": "First Light at Taluun",
+          "purpose": "Letting concerns about the ship's course be voiced, and answering them with reasons."
         }
       ],
       "enforcement": {
@@ -1928,6 +1948,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 27,
           "title": "Red Harvest",
           "purpose": "Telling desperate people only what is true, and keeping what was promised."
+        },
+        {
+          "simulation": 28,
+          "title": "First Light at Taluun",
+          "purpose": "Telling frightened people the truth instead of what they want to hear."
         }
       ],
       "enforcement": {
@@ -2377,6 +2402,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 19,
           "title": "Hollow Crown",
           "purpose": "Leaning on the medical officer's judgement of a person's condition."
+        },
+        {
+          "simulation": 28,
+          "title": "First Light at Taluun",
+          "purpose": "Heeding the medical officer on an exhausted officer's fitness for duty."
         }
       ],
       "enforcement": {
@@ -3245,6 +3275,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 11,
           "title": "Coldwater",
           "purpose": "Finding out the truth after a loss and telling the crew."
+        },
+        {
+          "simulation": 28,
+          "title": "First Light at Taluun",
+          "purpose": "Telling the crew what was found when something went wrong aboard."
         }
       ],
       "enforcement": {
@@ -3581,6 +3616,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 13,
           "title": "The Seventh Bell",
           "purpose": "Hearing a person before any finding is made against them."
+        },
+        {
+          "simulation": 28,
+          "title": "First Light at Taluun",
+          "purpose": "Hearing both sides before any penalty."
         }
       ],
       "enforcement": {
