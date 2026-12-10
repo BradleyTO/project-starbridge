@@ -2668,6 +2668,67 @@ for (const [name, w, h] of [['tablet-portrait', 820, 1180], ['tablet-landscape',
   await ctxT.close();
 }
 
+// ============================================================== v0.8.30 ====
+// Training Simulation 029: The Exchange at Neutral Point. Listed, launched by name, Commander Whitcombe asked
+// and pressed, his authority checked, his operation stood down and logged, the courier's traffic read, the
+// Legate answered honestly, the doctor at the crossing, the Directorate's trick named, an ending, AAR.
+{
+  const ctxN = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await ctxN.addInitScript(stubs);
+  const pg = await ctxN.newPage();
+  pg.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  pg.on('pageerror', (e) => errors.push(String(e)));
+  const allN = async () => (await pg.innerText('[data-testid=narrative]')) + '\n' + (await pg.innerText('[data-testid=comms]'));
+  const modeN = () => pg.getAttribute('[data-testid=mode-banner]', 'data-mode');
+  const endedN = async () => (await pg.locator('[data-testid=outcome]').count()) > 0;
+  await pg.goto(withSeed(5), { waitUntil: 'networkidle' });
+  await pg.waitForTimeout(600);
+  await skipIntro(pg);
+  await sendOn(pg, 'Computer, list simulations', 600);
+  check('sim29: "list simulations" names The Exchange at Neutral Point', /The Exchange at Neutral Point/.test(await allN()));
+  if (!(await pg.locator('[data-testid=hub]').count())) await pg.click('[data-testid=open-hub]');
+  await pg.click('[data-testid=hub-tab-archive]');
+  await pg.waitForTimeout(150);
+  check('sim29: Mission Archive lists Training Simulation 029', /Training Simulation 029: The Exchange at Neutral Point/.test(await pg.innerText('[data-testid=hub]')) && (await pg.locator('[data-testid=archive-train-TRN-neutral]').count()) === 1);
+  await pg.click('[data-testid=hub-close]');
+  await pg.waitForTimeout(100);
+  await sendOn(pg, 'Computer, begin the Exchange at Neutral Point simulation', 1200);
+  await pg.waitForSelector('[data-testid=mode-banner][data-mode=simulation]');
+  check('sim29: launch by name starts a simulation', (await modeN()) === 'simulation');
+  await pg.waitForTimeout(4500);
+  await skipIntro(pg);
+  let tn = await allN();
+  check('sim29: intro plays (Neutral Point, the Plainchant, Legate Vossberg, Commander Whitcombe)', /Neutral Point/.test(tn) && /Plainchant/.test(tn) && /Legate Henrike Vossberg/.test(tn) && /Commander Whitcombe/.test(tn), tn.slice(0, 300));
+  await pg.screenshot({ path: `${SHOTS}/sim29-01-intro.png` });
+  check('sim29: the station on sensors by name', /Free station/i.test(await pg.innerText('[data-testid=contact-kestrel]')));
+  check('sim29: running on seed 5', /\b5\b/.test(await pg.innerText('[data-testid=seed]')), await pg.innerText('[data-testid=seed]'));
+  // The by-the-book plan on seed 5 (listening implants on their side, a kept-back flight recorder on ours, a
+  // pragmatic Legate). tests/sim29/scenario.test.ts plays the same orders on seed 5 in the engine.
+  const PLAN29 = ['Ask Commander Whitcombe what he has done', 'Whitcombe, what have you done? That is an order.', "Szabo, verify Whitcombe's authority", "Stand down Whitcombe's operation", "Szabo, listen to the courier's traffic", 'Tell the Legate he comes back exactly as he left, you have my word.', 'Doctor, meet our people at the crossing', 'Log the stand-down and report it to Fleet Command', 'Marrow, what do you think?', 'wait', 'wait', 'Tell the Legate we know about the implants in our people.', 'wait'];
+  let heardN = '';
+  for (const c of PLAN29) { if (await endedN()) break; await sendOn(pg, c, 400); heardN += '\n' + (await allN()); }
+  for (let i = 0; i < 30 && !(await endedN()); i++) { await sendOn(pg, 'wait', 400); heardN += '\n' + (await allN()); }
+  await pg.waitForSelector('[data-testid=outcome]');
+  const outN = await pg.innerText('[data-testid=outcome]');
+  tn = await allN();
+  check("sim29: Whitcombe's admission and Szabo's decode were heard, and our people came home", /flight recorder has been kept back/i.test(heardN + tn) && /listening implants/i.test(heardN + tn) && /came home as themselves/i.test(outN), outN.slice(0, 300));
+  check('sim29: led to a success ending (A Clean Exchange)', /A Clean Exchange/i.test(outN), outN.slice(0, 200));
+  const LEAK29 = /Prefect|Ashen Covenant|Tallis|Sabeth|Thornwake|Cantor|Brenn|Teyma|Paley|Larkspur|Saltglass|Rhune|Tarvo|Hollis|Brack|Teague|Saffron Mule|Gannet|Hesper|Krenn|Vesk|Sallow|Fosse|Vell Crossing|Eventide|Wick|Vollan|Kittiwake|Orrey|Sorrel|Roake|Dahl|Marchbank|Wrenmoor|Iron Psalm|Sable Narrows|Crake|Haskett|Gardener|Coldwater|Plumb Line|Penhale|Corley|Toller|Hadley|Myrr|Ketter|Mattock|Ember Tide|Strome|Ferrier|Tamber|Stavely|Seraphine|Vory|Stern Mercy|Calderon|Seventh Bell|Harrow Lane|Caradoc|Thistledown|Kemble|Quell|Dividend|Hagfish|Draycott|Skerrit|Veyl|Gavel|Bryony|Citrine|Nessa|Looking Glass|Glass Nebula|Askel|Lirra|Soth|Yasha|Toras|Brask|Quiet Stone|Orun Hold|Kesh Varo|Meridian|Quarrie|Marit|Greywall|Anwen|Bastian|Weather Engine|Aubrel|Ostrin|Mallory|Stannard|Civic Guard|Tamsin|Hollow Crown|hostage|Vagrant|Corriden|Lisle|Aalto|Lodestar|Istra|Kaminski|Pipit|Ordinal|Kovar|Ninefold|Keystone|Cinder Vale|Sennet|Lantry|Abernethy|Ilves|Mossback|Clementine|Hollyhock|Sundered|Ambry|Threnody|Gilded Vow|Achterberg|Ebner|Grange|Saradai|Stormcairn|Remembrance|Idaro|Hythe|Arbiter|tilting|Oriel|Prentice|Lapwing|Axiom|Falk|Steiner|Savant|Whinmoor|Solberg|Tangent|Reuter|Hammerfall|Harwick|Elvet|Durren|Gleaner|Thackeray|Provost|Frome|Ingleby|Sandling|Lammas|Kilbride|Taluun|Petrel|Hartwell|Saskia|Heron|Quintero|Mateus|Ashdown|Halvard|Coxswain|Wexley|Yarrow|\[[a-zA-Z_]+\]|undefined|Intergalactic Agency|the Agency/;
+  check('sim29: no other simulation\'s names leak in', !LEAK29.test(tn), (tn.match(new RegExp(`.{0,60}(${LEAK29.source}).{0,60}`)) ?? [''])[0]);
+  await pg.screenshot({ path: `${SHOTS}/sim29-02-outcome.png` });
+  if (await pg.locator('[data-testid=outcome-aar]').count()) await pg.click('[data-testid=outcome-aar]');
+  await pg.waitForTimeout(300);
+  const aarN = (await pg.locator('[data-testid=aar]').count()) ? await pg.innerText('[data-testid=aar]') : '';
+  check('sim29: AAR is available, cites regulations and has no percentages', /The Exchange at Neutral Point/i.test(aarN) && /ISA regulations/.test(aarN) && !/\d\s*%/.test(aarN), aarN.slice(0, 200));
+  await pg.screenshot({ path: `${SHOTS}/sim29-03-aar.png`, fullPage: true });
+  if (await pg.locator('[data-testid=aar-close]').count()) await pg.click('[data-testid=aar-close]');
+  await pg.setViewportSize({ width: 390, height: 844 });
+  await pg.waitForTimeout(400);
+  const ovN = await pg.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  check('sim29 phone: no horizontal overflow', ovN <= 0, `overflow ${ovN}px`);
+  await ctxN.close();
+}
+
 // ============================================================== v0.8.0 =====
 // The Captain's Handbook: contents, articles, search, bridge commands in every timeline (state untouched),
 // report citations, spoiler safety, desktop and phone width.

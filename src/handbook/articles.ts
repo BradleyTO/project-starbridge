@@ -673,6 +673,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 27,
           "title": "Red Harvest",
           "purpose": "Seeking a peaceful resolution with desperate people before any show of force."
+        },
+        {
+          "simulation": 29,
+          "title": "The Exchange at Neutral Point",
+          "purpose": "Keeping weapons out of a tense meeting on neutral ground."
         }
       ],
       "enforcement": {
@@ -1108,6 +1113,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 27,
           "title": "Red Harvest",
           "purpose": "Putting the care of civilians first while an order is carried out."
+        },
+        {
+          "simulation": 29,
+          "title": "The Exchange at Neutral Point",
+          "purpose": "Keeping bystanders safe while two powers deal."
         }
       ],
       "enforcement": {
@@ -1489,6 +1499,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 27,
           "title": "Red Harvest",
           "purpose": "Questioning a directive and putting the facts to Fleet before refusing it."
+        },
+        {
+          "simulation": 29,
+          "title": "The Exchange at Neutral Point",
+          "purpose": "Checking an authority before acting on it."
         }
       ],
       "enforcement": {
@@ -1953,6 +1968,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 28,
           "title": "First Light at Taluun",
           "purpose": "Telling frightened people the truth instead of what they want to hear."
+        },
+        {
+          "simulation": 29,
+          "title": "The Exchange at Neutral Point",
+          "purpose": "Answering a direct question truthfully while holding a hand back."
         }
       ],
       "enforcement": {
@@ -2026,8 +2046,7 @@ export const ARTICLES: readonly HandbookArticle[] = [
         {
           "simulation": 29,
           "title": "The Exchange at Neutral Point",
-          "purpose": "Negotiating with parties who may be bluffing too.",
-          "planned": true
+          "purpose": "Negotiating with parties who may be bluffing too."
         }
       ],
       "enforcement": {
@@ -2101,6 +2120,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 26,
           "title": "Silent Running",
           "purpose": "Reporting to Fleet only what is true, and saying plainly what is not yet known."
+        },
+        {
+          "simulation": 29,
+          "title": "The Exchange at Neutral Point",
+          "purpose": "Recording what was done on your own side, and what you ordered."
         }
       ],
       "enforcement": {
@@ -2248,8 +2272,7 @@ export const ARTICLES: readonly HandbookArticle[] = [
         {
           "simulation": 29,
           "title": "The Exchange at Neutral Point",
-          "purpose": "Handling people in custody under pressure.",
-          "planned": true
+          "purpose": "Handling people in custody under pressure."
         }
       ],
       "enforcement": {
@@ -2407,6 +2430,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 28,
           "title": "First Light at Taluun",
           "purpose": "Heeding the medical officer on an exhausted officer's fitness for duty."
+        },
+        {
+          "simulation": 29,
+          "title": "The Exchange at Neutral Point",
+          "purpose": "Letting the medical officer say what has been done to a person."
         }
       ],
       "enforcement": {
@@ -2543,6 +2571,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 24,
           "title": "Honour Bound",
           "purpose": "Respecting another people's own law and customs in their space while contesting them only by argument."
+        },
+        {
+          "simulation": 29,
+          "title": "The Exchange at Neutral Point",
+          "purpose": "Respecting the law of a place that belongs to neither side."
         }
       ],
       "enforcement": {

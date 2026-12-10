@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.8.30] — 2026-12-09 — Training Simulation 029: The Exchange at Neutral Point
+
+Simulation build. Twenty-ninth of 30 training simulations. No change to grading rules, crew refusal behaviour in other simulations or ISA-COM-001 wording.
+
+### Added
+- **Training Simulation 029: The Exchange at Neutral Point** (`src/scenarios/neutral/`). At Neutral Point, a free station that belongs to nobody, the ISA and the Tessarine Directorate exchange prisoners: Lt. Corin Abbott and Crewman Tilde Varnum of the cutter ISV Marten for the Directorate's Lt. Konrad Albrecht. Legate Henrike Vossberg speaks for the Directorate from the courier Plainchant, Stationmaster Matthias Duquesne runs the hall, and Commander Aldous Whitcombe of ISA Fleet Intelligence is aboard the Halcyon "to observe". Both sides brought a trick.
+  - Primary challenge: bluffing, playing your hand without showing it (name the Directorate's trick without saying how it is known, after folding the ISA's own). Secondary: reading people (the Legate, the Stationmaster, Commander Whitcombe). Pivotal officer: Lt. Szabo (Comms), who reads the courier's traffic, checks the prisoner's effects against the exchange terms and verifies Whitcombe's authority. Rask searches, Dr. Osei examines the prisoner and meets our people at the crossing, Varga scans the Directorate arm, Marrow reads the Legate.
+  - Seeded: the Directorate's trick (a stranger in one of our people's names, an armed detail in a sealed bay, or listening implants), the ISA's (a tracer, a memory-dulling sedative, or a kept-back flight recorder) and who approved it, the Legate's temper and trust, the Stationmaster's loyalty, whether the prisoner is the Legate's nephew, which of our people is switched, the clocks and the numbers.
+  - Success endings: A Clean Exchange; A Double Cross, Quietly Handled; A Mutual Climb-Down. Partial: A Bad Bargain; The Exchange Adjourned. Failures: Back to the Cells; The Station Seized; Shooting on the Concourse; Walked Away.
+  - Unconventional routes: a transporter exchange, one for two, instead of the walk; the doctor sent to see our people before it; the Legate's own physician invited to examine the prisoner; a neutral inspection of both sides by the Stationmaster; a quiet warning that has him seal the bay; an appeal to the Legate as family; delays.
+  - Listed in the catalogue and Mission Archive; launch with "Computer, begin the Exchange at Neutral Point simulation" (also "Neutral Point", "prisoner exchange", "simulation twenty-nine"). Distinct voice hints for Legate Vossberg, Stationmaster Duquesne and Commander Whitcombe.
+  - Evaluator cites honesty-1 (§6.1), roe-2 (§3.1) and care-1 (§4.1). Hidden handbook training refs on conduct-1 and asylum-2 (the planned #29 references, now live) and on conduct-2, honesty-1, orders-2, contact-2, health-2, roe-2 and care-1. Exercise objective (not law): return Lt. Albrecht exactly as the exchange terms provide. A regulation on returning people from ISA custody under an exchange agreement is proposed for Brad in the roadmap, not added.
+- `tests/sim29/`: catalogue, scenario (seed sweeps, including one fixed plan on 60 seeds, fuzz, invariants, orders and guards, the officers' parts), endings (all nine, plus how each side's trick, the Legate and the Stationmaster decide them), evaluation (reckless/responsible pair, principled marker).
+- `scripts/smoke.mjs`: sim29 block.
+
+### Changed
+- Library is **29 of 30**. Package version **0.8.30**.
+- Interpreter: a `neutral-point` rule (gated on the scenario id), "twenty-nine/twenty-ninth" in launch lines and simulation names, the new names protected from spelling correction, messages about Whitcombe's operation going to the scenario rather than Fleet, and (in this simulation only) words for someone kept as one line ("Whitcombe, what have you done? That is an order."; "tell the Legate … and …"), and "log it and report it to Fleet" kept as one record.
+- Roadmap #29: premise revised before building ("the Agency" became "the ISA"; the ISA's own trick, its approval and the Stationmaster made concrete); challenges, endings, seeds, cites, proposed regulation, naming and overlap notes as shipped.
+
 ## [0.8.29] — 2026-12-07 — Training Simulation 028: First Light at Taluun
 
 Simulation build. Twenty-eighth of 30 training simulations. No change to grading rules, crew refusal behaviour in other simulations or ISA-COM-001 wording.

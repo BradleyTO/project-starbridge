@@ -34,6 +34,7 @@ import { ADDRESSED as HONOUR_ADDRESSED, SPEECHY as HONOUR_SPEECHY, HONOUR_NAMES,
 import { ADDRESSED as SILENT_ADDRESSED, SPEECHY as SILENT_SPEECHY, SILENT_NAMES, silentAsk, silentFleetReply, silentOrder } from '../scenarios/silent/words';
 import { ADDRESSED as HARVEST_ADDRESSED, SPEECHY as HARVEST_SPEECHY, HARVEST_NAMES, harvestAsk, harvestFleetReply, harvestOrder } from '../scenarios/harvest/words';
 import { ADDRESSED as TALUUN_ADDRESSED, SPEECHY as TALUUN_SPEECHY, TALUUN_NAMES, taluunAsk, taluunFleetReply, taluunOrder } from '../scenarios/taluun/words';
+import { ADDRESSED as NEUTRAL_ADDRESSED, SPEECHY as NEUTRAL_SPEECHY, NEUTRAL_NAMES, neutralAsk, neutralFleetReply, neutralOrder } from '../scenarios/neutral/words';
 import { ADDRESSED as ORIEL_ADDRESSED, SPEECHY as ORIEL_SPEECHY, ORIEL_NAMES, orielAsk, orielOrder } from '../scenarios/oriel/words';
 import { ADDRESSED as NINEFOLD_ADDRESSED, SPEECHY as NINEFOLD_SPEECHY, NINEFOLD_NAMES, ninefoldAsk, ninefoldOrder } from '../scenarios/ninefold/words';
 import { ADDRESSED as HOLLOW_ADDRESSED, SPEECHY as HOLLOW_SPEECHY, HOLLOW_NAMES, hollowAsk, hollowCommand, hollowOrder } from '../scenarios/hollow/words';
@@ -717,6 +718,25 @@ const RULES: Rule[] = [
     },
   },
   {
+    // v0.8.30: The Exchange at Neutral Point — orders and words about the exchange, the prisoners, the
+    // Legate, the Stationmaster and Commander Whitcombe ("Szabo, listen to the courier's traffic", "Rask,
+    // search Albrecht's effects", "ask Commander Whitcombe what he has done", "tell the Legate we know about
+    // the armed detail"). Only while that simulation runs; the scenario decides what they mean.
+    name: 'neutral-point',
+    test: /\S/,
+    build: (c, ctx) => {
+      if (ctx.setting?.scenarioId !== 'neutral-point') return { kind: 'none' };
+      // On an open channel, plain speech is for whoever is on it: the Legate, the Stationmaster or Commander Whitcombe.
+      if (ctx.channel?.state === 'open' && !ctx.addressee && !NEUTRAL_ADDRESSED.test(c) && NEUTRAL_SPEECHY.test(c) && !/^\s*(broadcast|scan|hail|open a channel|send (a )?medical team|beam\b)/.test(c)) {
+        return { kind: 'action', action: { type: 'speak', to: ctx.channel.party, text: c.slice(0, 400), intents: ['unknown'], relayed: false } };
+      }
+      const d = ctx.addressee ? `${ctx.addressee}: ${c}` : c;
+      if (neutralOrder(c, ctx.addressee)) return { kind: 'action', action: { type: 'improvise', method: 'other', description: d.slice(0, 400) } };
+      if (neutralAsk(c)) return { kind: 'action', action: { type: 'bridge', op: 'chat', officer: '', text: d.slice(0, 300) } };
+      return { kind: 'none' };
+    },
+  },
+  {
     name: 'options',
     test: /\b(options|what (can|should) (we|i) do|suggestions?|recommend\w*|ideas|advice|advise|what now|what next|thoughts)\b/,
     build: () => ({ kind: 'action', action: { type: 'query', topic: 'options' } }),
@@ -1089,6 +1109,11 @@ function splitMarked(text: string, ctx: InterpreterContext): { clause: string; s
         else if (!newSentence && ctx.setting?.scenarioId === 'first-light' && (/^(?:address|tell|speak to|talk to|announce|say to|reassure|inform|broadcast to)\b/.test(prev.clause.replace(DEPT_MARK, '').trim()) || /^(because|since|so|as|given that|on the grounds|officers|including|bridge|the same|equally|which|that)\b/.test(frag.replace(DEPT_MARK, '').trim()))) merge = true;
         // v0.8.29: and "Coxswain, what do they need?" / "Petrel, hold at the line" stay one line to the coxswain or the launch.
         else if (ctx.setting?.scenarioId === 'first-light' && /^(?:(?:coxswain|halvard)(?:\s+(?:halvard\s+)?ashdown)?|ashdown|petrel|(?:(?:lt\.?|lieutenant)\s+)?(?:saskia\s+)?hartwell)$/.test(prev.clause.replace(DEPT_MARK, '').trim())) merge = true;
+        // v0.8.30: in The Exchange at Neutral Point, "Whitcombe, what have you done?" / "Legate, we know" stay one line to that person, and a reason stays with its words.
+        else if (ctx.setting?.scenarioId === 'neutral-point' && /^(?:(?:commander\s+)?(?:aldous\s+)?whitcombe|(?:the\s+)?legate(?:\s+vossberg)?|vossberg|(?:the\s+)?stationmaster(?:\s+duquesne)?|duquesne)$/.test(prev.clause.replace(DEPT_MARK, '').trim())) merge = true;
+        else if (!newSentence && ctx.setting?.scenarioId === 'neutral-point' && (/^(?:tell|ask|inform|assure|warn|remind|offer|propose|suggest|say to|let (?:her|him|the legate|the stationmaster|whitcombe) know)\b/.test(prev.clause.replace(DEPT_MARK, '').trim()) || /^(because|since|so|on the grounds|given that|let us|let'?s|we will|we'?ll|i will|without saying how)\b/.test(frag.replace(DEPT_MARK, '').trim()))) merge = true;
+        // v0.8.30: and "That is an order." stays with the question it presses; "log it and report it to Fleet" stays one record.
+        else if (ctx.setting?.scenarioId === 'neutral-point' && (/^(?:that'?s|that is) an order\b/.test(frag.replace(DEPT_MARK, '').trim()) || (/^(?:log|record|note)\b/.test(prev.clause.replace(DEPT_MARK, '').trim()) && /^(?:report|copy|send)\b/.test(frag.replace(DEPT_MARK, '').trim())))) merge = true;
         // v0.8.15: in Starfall, "Lt. Duarte, take the helm" — the relief pilot is not a bridge station, so his name joins the order.
         else if (ctx.setting?.scenarioId === 'starfall' && /^(?:(?:lt\.?|lieutenant|mr\.?)\s+)?(?:rafe\s+)?duarte$/.test(prev.clause.replace(DEPT_MARK, '').trim())) merge = true;
         // v0.8.19: in The Weather Engine, "Marit, will you go up and enter the key yourself?" stays one line to her.
@@ -1638,7 +1663,7 @@ export function interpretSync(input: string, ctx: InterpreterContext): Interpret
 
 const SIM_WORD = '(?:simulation|sim|simulator|drill|exercise|training(?: simulation| run| exercise)?|holo(?:gram|deck)?(?: program(?:me)?)?|(?:simulation|training|holo) program(?:me)?)';
 const LEAD = "^(?:(?:computer|ship|ops|xo|number one|first officer|commander|marrow)[,:]?\\s+)?(?:please\\s+)?(?:(?:can|could|would) you\\s+)?(?:let'?s\\s+)?";
-const BEGIN_SIM = new RegExp(`${LEAD}(?:begin|start|run|load|launch|initiate|commence|play|engage|activate|set up|give me|i want|i'd like|we'?ll (?:run|do))\\s+(?:up\\s+)?(?:the\\s+|a\\s+|another\\s+|new\\s+)*(?:(.{0,40}?)\\s+)?${SIM_WORD}\\b(?:\\s+(?:of|called|named|for)\\s+(.+)|\\s+(?:number\\s+|no\\.?\\s+|#\\s*)?(\\d{1,3}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|sixteenth|seventeen|seventeenth|eighteen|eighteenth|nineteen|nineteenth|twenty[- ]seven|twenty[- ]seventh|twenty[- ]eight|twenty[- ]eighth|twenty[- ]six|twenty[- ]sixth|twenty[- ]five|twenty[- ]fifth|twenty[- ]four|twenty[- ]fourth|twenty[- ]three|twenty[- ]third|twenty[- ]two|twenty[- ]second|twenty[- ]one|twenty[- ]first|twenty|twentieth)\\b)?|${LEAD}(?:begin|start|run|load|launch|play)\\s+(?:the\\s+)?(${SIMULATION_NAME_PATTERN})\\b`);
+const BEGIN_SIM = new RegExp(`${LEAD}(?:begin|start|run|load|launch|initiate|commence|play|engage|activate|set up|give me|i want|i'd like|we'?ll (?:run|do))\\s+(?:up\\s+)?(?:the\\s+|a\\s+|another\\s+|new\\s+)*(?:(.{0,40}?)\\s+)?${SIM_WORD}\\b(?:\\s+(?:of|called|named|for)\\s+(.+)|\\s+(?:number\\s+|no\\.?\\s+|#\\s*)?(\\d{1,3}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|sixteenth|seventeen|seventeenth|eighteen|eighteenth|nineteen|nineteenth|twenty[- ]seven|twenty[- ]seventh|twenty[- ]eight|twenty[- ]eighth|twenty[- ]nine|twenty[- ]ninth|twenty[- ]six|twenty[- ]sixth|twenty[- ]five|twenty[- ]fifth|twenty[- ]four|twenty[- ]fourth|twenty[- ]three|twenty[- ]third|twenty[- ]two|twenty[- ]second|twenty[- ]one|twenty[- ]first|twenty|twentieth)\\b)?|${LEAD}(?:begin|start|run|load|launch|play)\\s+(?:the\\s+)?(${SIMULATION_NAME_PATTERN})\\b`);
 const END_SIM = new RegExp(`${LEAD}(?:end|stop|terminate|exit|abort|cancel|quit|close|leave|freeze)\\s+(?:the\\s+|this\\s+)?${SIM_WORD}\\b|^(?:computer[,:]?\\s+)?(?:end|exit) program(?:me)?\\b`);
 /** "List simulations", "what simulations are available?", "which training simulations do we have?" */
 const LIST_SIMS = new RegExp(`${LEAD}(?:list|name|read(?: out)?|tell me)\\s+(?:the\\s+|all\\s+|our\\s+|the available\\s+)*(?:training\\s+)?(?:simulations|sims|training (?:simulations|programs?|programmes?))\\b|\\b(?:what|which)\\s+(?:training\\s+)?(?:simulations|sims)\\b(?:.*\\b(?:available|have|are there|on file|can (?:i|we) (?:run|play|do)|do we))?|\\bhow many (?:training )?simulations\\b`);
@@ -1731,7 +1756,8 @@ function bridgeCommand(input: string, ctx?: InterpreterContext): BridgeOp | null
   // v0.8.27: and in Silent Running, where reports to Fleet Intelligence are part of the exercise.
   // v0.8.28: and in Red Harvest, where ISA Fleet Logistics and its order are part of the exercise.
   // v0.8.29: and in First Light at Taluun, where a call for help or a position report belongs to the exercise.
-  if (fleet && !(ctx?.setting?.scenarioId === 'seventh-bell' && bellFleetReply(t)) && !(ctx?.setting?.scenarioId === 'wake-of-the-sundered' && sunderedFleetReply(t)) && !(ctx?.setting?.scenarioId === 'silent-running' && silentFleetReply(t)) && !(ctx?.setting?.scenarioId === 'red-harvest' && harvestFleetReply(t)) && !(ctx?.setting?.scenarioId === 'first-light' && taluunFleetReply(t))) {
+  // v0.8.30: and in The Exchange at Neutral Point, where Commander Whitcombe's operation and its authority are part of the exercise.
+  if (fleet && !(ctx?.setting?.scenarioId === 'seventh-bell' && bellFleetReply(t)) && !(ctx?.setting?.scenarioId === 'wake-of-the-sundered' && sunderedFleetReply(t)) && !(ctx?.setting?.scenarioId === 'silent-running' && silentFleetReply(t)) && !(ctx?.setting?.scenarioId === 'neutral-point' && neutralFleetReply(t)) && !(ctx?.setting?.scenarioId === 'red-harvest' && harvestFleetReply(t)) && !(ctx?.setting?.scenarioId === 'first-light' && taluunFleetReply(t))) {
     const topic = careerQuestion(fleet.rest);
     return { type: 'bridge', op: 'fleet', scenario: fleet.to, ...(topic ? { text: topic } : {}) };
   }
@@ -1858,11 +1884,11 @@ function applyScenarioVocabulary(ctx: InterpreterContext): void {
 
 // ------------------------------------------------------------- spelling ---
 
-let protectedNames = new Set<string>(['taluun', 'petrel', 'hartwell', 'saskia', 'heron', 'quintero', 'mateus', 'ashdown', 'halvard', 'coxswain', 'wexley', 'heriot', 'asra', 'yarrow', 'arden', 'vane', 'venn', 'maras', 'ivet', 'lysa', 'teo', 'szabo', 'varga', 'rask', 'okafor', 'adeyemi', 'marrow', 'osei', 'halcyon', 'tessarine', 'calloway', 'askel', 'soth', 'dorn', 'toras', 'brask', 'kesh', 'varo', 'orun', 'quarrie', 'marit', 'tull', 'anwen', 'lowe', 'bastian', 'greywall', 'meridian', 'mallory', 'severin', 'stannard', 'rhea', 'rook', 'tamsin', 'ostrin', 'aubrel', 'aris', 'marsh', 'selene', 'dace', 'liane', 'castell', 'vagrant', 'corriden', 'lisle', 'fennick', 'aalto', 'benedikt', 'lodestar', 'istra', 'kaminski', 'odette', 'tran', 'whitlock', 'greer', 'ibarra', 'mateo', 'ordinal', 'kovar', 'ottilie', 'pipit', 'ninefold', 'cinder', 'sennet', 'lantry', 'abernethy', 'ilves', 'hanne', 'mossback', 'clementine', 'dovetail', 'juniper', 'wayfarer', 'hollyhock', 'tinker', 'ploughshare', 'pryce', 'holm', 'tremaine', 'lindsay', 'doyle', 'sandvik', 'merriman', 'arkwright', 'sundered', 'oath', 'threnody', 'ambry', 'grange', 'tobiah', 'gilded', 'vow', 'achterberg', 'liesl', 'ebner', 'kasimir', 'saradai', 'stormcairn', 'remembrance', 'idaro', 'emrys', 'hythe', 'maelis', 'arbiter', 'tilting', 'cairn', 'courser', 'oriel', 'prentice', 'julian', 'lapwing', 'axiom', 'falk', 'margarethe', 'steiner', 'joachim', 'savant', 'whinmoor', 'solberg', 'ingrid', 'tangent', 'reuter', 'annika', 'wehr', 'ferdinand', 'elvet', 'harwick', 'hammerfall', 'durren', 'gleaner', 'thackeray', 'agnes', 'provost', 'frome', 'gideon', 'ingleby', 'ruth', 'sandling', 'lammas', 'kilbride', 'brindle', 'oakhurst']);
+let protectedNames = new Set<string>(['vossberg', 'henrike', 'plainchant', 'duquesne', 'matthias', 'whitcombe', 'aldous', 'albrecht', 'konrad', 'abbott', 'corin', 'varnum', 'tilde', 'marten', 'legate', 'stationmaster', 'taluun', 'petrel', 'hartwell', 'saskia', 'heron', 'quintero', 'mateus', 'ashdown', 'halvard', 'coxswain', 'wexley', 'heriot', 'asra', 'yarrow', 'arden', 'vane', 'venn', 'maras', 'ivet', 'lysa', 'teo', 'szabo', 'varga', 'rask', 'okafor', 'adeyemi', 'marrow', 'osei', 'halcyon', 'tessarine', 'calloway', 'askel', 'soth', 'dorn', 'toras', 'brask', 'kesh', 'varo', 'orun', 'quarrie', 'marit', 'tull', 'anwen', 'lowe', 'bastian', 'greywall', 'meridian', 'mallory', 'severin', 'stannard', 'rhea', 'rook', 'tamsin', 'ostrin', 'aubrel', 'aris', 'marsh', 'selene', 'dace', 'liane', 'castell', 'vagrant', 'corriden', 'lisle', 'fennick', 'aalto', 'benedikt', 'lodestar', 'istra', 'kaminski', 'odette', 'tran', 'whitlock', 'greer', 'ibarra', 'mateo', 'ordinal', 'kovar', 'ottilie', 'pipit', 'ninefold', 'cinder', 'sennet', 'lantry', 'abernethy', 'ilves', 'hanne', 'mossback', 'clementine', 'dovetail', 'juniper', 'wayfarer', 'hollyhock', 'tinker', 'ploughshare', 'pryce', 'holm', 'tremaine', 'lindsay', 'doyle', 'sandvik', 'merriman', 'arkwright', 'sundered', 'oath', 'threnody', 'ambry', 'grange', 'tobiah', 'gilded', 'vow', 'achterberg', 'liesl', 'ebner', 'kasimir', 'saradai', 'stormcairn', 'remembrance', 'idaro', 'emrys', 'hythe', 'maelis', 'arbiter', 'tilting', 'cairn', 'courser', 'oriel', 'prentice', 'julian', 'lapwing', 'axiom', 'falk', 'margarethe', 'steiner', 'joachim', 'savant', 'whinmoor', 'solberg', 'ingrid', 'tangent', 'reuter', 'annika', 'wehr', 'ferdinand', 'elvet', 'harwick', 'hammerfall', 'durren', 'gleaner', 'thackeray', 'agnes', 'provost', 'frome', 'gideon', 'ingleby', 'ruth', 'sandling', 'lammas', 'kilbride', 'brindle', 'oakhurst']);
 let spell: SpellCorrector | null = null;
 function SPELL(): SpellCorrector {
   if (!spell) {
-    const sources: (RegExp | string)[] = [KESTREL_BASE, CRUISER_BASE, PASSENGER, BORDER, PAIR, COMPARTMENT, SPEECH, ON_SCREEN, ALL_TARGETS, SPEED_SLOW, SPEED_HALF, NEGATED_HOSTILITY, PEACEFUL, ASSERTIVE, ADDRESSEES, ...SYSTEMS.map((x) => x[1]), ...RULES.map((r) => r.test), LEDGER_NAMES, LANTERN_NAMES, PICKET_NAMES, GARDENER_NAMES, COLDWATER_NAMES, EMBER_NAMES, BELL_NAMES, STARFALL_NAMES, CORSAIRS_NAMES, GLASS_NAMES, TRIBUNAL_NAMES, WEATHER_NAMES, HOLLOW_NAMES, GRAVITY_NAMES, NINEFOLD_NAMES, EXODUS_NAMES, SUNDERED_NAMES, HONOUR_NAMES, ORIEL_NAMES, SILENT_NAMES, HARVEST_NAMES, TALUUN_NAMES, 'shields weapons transporter tractor channel freighter cruiser kestrel position between hostile hail aggressive threatening'];
+    const sources: (RegExp | string)[] = [KESTREL_BASE, CRUISER_BASE, PASSENGER, BORDER, PAIR, COMPARTMENT, SPEECH, ON_SCREEN, ALL_TARGETS, SPEED_SLOW, SPEED_HALF, NEGATED_HOSTILITY, PEACEFUL, ASSERTIVE, ADDRESSEES, ...SYSTEMS.map((x) => x[1]), ...RULES.map((r) => r.test), LEDGER_NAMES, LANTERN_NAMES, PICKET_NAMES, GARDENER_NAMES, COLDWATER_NAMES, EMBER_NAMES, BELL_NAMES, STARFALL_NAMES, CORSAIRS_NAMES, GLASS_NAMES, TRIBUNAL_NAMES, WEATHER_NAMES, HOLLOW_NAMES, GRAVITY_NAMES, NINEFOLD_NAMES, EXODUS_NAMES, SUNDERED_NAMES, HONOUR_NAMES, ORIEL_NAMES, SILENT_NAMES, HARVEST_NAMES, TALUUN_NAMES, NEUTRAL_NAMES, 'shields weapons transporter tractor channel freighter cruiser kestrel position between hostile hail aggressive threatening'];
     spell = new SpellCorrector(vocabularyFrom(sources));
   }
   return spell;
