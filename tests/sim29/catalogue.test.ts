@@ -38,8 +38,8 @@ describe('catalogue and registry', () => {
     expect(scenarioFor('neutral-point')).toBe(G);
     expect(G.title).toBe(x.title);
     expect(TRAINING_SCENARIOS['neutral-point']).toBe(G);
-    expect(SIMULATIONS.length).toBe(29);
-    expect(Object.keys(TRAINING_SCENARIOS).length).toBe(29);
+    expect(SIMULATIONS.length).toBeGreaterThanOrEqual(29);
+    expect(Object.keys(TRAINING_SCENARIOS).length).toBeGreaterThanOrEqual(29);
     expect(x.blurb).not.toMatch(/Agency/);
     expect(x.blurb).toMatch(/\bISA\b/);
   });

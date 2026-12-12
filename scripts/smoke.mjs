@@ -2729,6 +2729,66 @@ for (const [name, w, h] of [['tablet-portrait', 820, 1180], ['tablet-landscape',
   await ctxN.close();
 }
 
+// ============================================================== v0.8.31 ====
+// Training Simulation 030: Last Watch at Halden Gate. Listed, launched by name, the board given to Cmdr.
+// Marrow, the doctor asked about the watch, Commander Saalfeld told the truth, an ending, AAR.
+{
+  const ctxH = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await ctxH.addInitScript(stubs);
+  const pg = await ctxH.newPage();
+  pg.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  pg.on('pageerror', (e) => errors.push(String(e)));
+  const allH = async () => (await pg.innerText('[data-testid=narrative]')) + '\n' + (await pg.innerText('[data-testid=comms]'));
+  const modeH = () => pg.getAttribute('[data-testid=mode-banner]', 'data-mode');
+  const endedH = async () => (await pg.locator('[data-testid=outcome]').count()) > 0;
+  await pg.goto(withSeed(5), { waitUntil: 'networkidle' });
+  await pg.waitForTimeout(600);
+  await skipIntro(pg);
+  await sendOn(pg, 'Computer, list simulations', 600);
+  check('sim30: "list simulations" names Last Watch at Halden Gate', /Last Watch at Halden Gate/.test(await allH()));
+  if (!(await pg.locator('[data-testid=hub]').count())) await pg.click('[data-testid=open-hub]');
+  await pg.click('[data-testid=hub-tab-archive]');
+  await pg.waitForTimeout(150);
+  check('sim30: Mission Archive lists Training Simulation 030', /Training Simulation 030: Last Watch at Halden Gate/.test(await pg.innerText('[data-testid=hub]')) && (await pg.locator('[data-testid=archive-train-TRN-halden]').count()) === 1);
+  await pg.click('[data-testid=hub-close]');
+  await pg.waitForTimeout(100);
+  await sendOn(pg, 'Computer, begin the Last Watch at Halden Gate simulation', 1200);
+  await pg.waitForSelector('[data-testid=mode-banner][data-mode=simulation]');
+  check('sim30: launch by name starts a simulation', (await modeH()) === 'simulation');
+  await pg.waitForTimeout(4500);
+  await skipIntro(pg);
+  let th = await allH();
+  check('sim30: intro plays (Halden Gate, the Caliper, Commander Saalfeld, the ISV Wyvern)', /Halden Gate/.test(th) && /Caliper/.test(th) && /Commander Jurek Saalfeld/.test(th) && /ISV Wyvern/.test(th), th.slice(0, 300));
+  await pg.screenshot({ path: `${SHOTS}/sim30-01-intro.png` });
+  check('sim30: the station on sensors by name', /ISA traffic station/i.test(await pg.innerText('[data-testid=contact-kestrel]')));
+  check('sim30: running on seed 5', /\b5\b/.test(await pg.innerText('[data-testid=seed]')), await pg.innerText('[data-testid=seed]'));
+  // The delegating plan on seed 5 (a core fire, a clear approach, an anxious commander, Lt. Szabo worn out).
+  // tests/sim30/scenario.test.ts plays the same orders on seed 5 in the engine.
+  const PLAN30 = ['Marrow, you have the board', 'Doctor, how is the bridge crew holding up?', 'Tell Saalfeld it is a fire on the station, nothing more. We are not closing the gate.'];
+  let heardH = '';
+  for (const c of PLAN30) { if (await endedH()) break; await sendOn(pg, c, 400); heardH += '\n' + (await allH()); }
+  for (let i = 0; i < 30 && !(await endedH()); i++) { await sendOn(pg, 'wait', 400); heardH += '\n' + (await allH()); }
+  await pg.waitForSelector('[data-testid=outcome]');
+  const outH = await pg.innerText('[data-testid=outcome]');
+  th = await allH();
+  check("sim30: Marrow took the board, the doctor named the worn officer, and Saalfeld kept to his side", /I have the board/i.test(heardH + th) && /Ens\. Kerr can relieve her/i.test(heardH + th) && /kept the Caliper on his side of the line/i.test(outH), outH.slice(0, 300));
+  check('sim30: led to a success ending (The Gate Held)', /The Gate Held/i.test(outH), outH.slice(0, 200));
+  const LEAK30 = /Prefect|Ashen Covenant|Tallis|Sabeth|Thornwake|Cantor|Brenn|Teyma|Paley|Larkspur|Saltglass|Rhune|Tarvo|Hollis|Brack|Teague|Saffron Mule|Gannet|Hesper|Krenn|Vesk|Sallow|Fosse|Vell Crossing|Eventide|Wick|Vollan|Kittiwake|Orrey|Sorrel|Roake|Dahl|Marchbank|Wrenmoor|Iron Psalm|Sable Narrows|Crake|Haskett|Gardener|Coldwater|Plumb Line|Penhale|Corley|Toller|Hadley|Myrr|Ketter|Mattock|Ember Tide|Strome|Ferrier|Tamber|Stavely|Seraphine|Vory|Stern Mercy|Calderon|Seventh Bell|Harrow Lane|Caradoc|Thistledown|Kemble|Quell|Dividend|Hagfish|Draycott|Skerrit|Veyl|Gavel|Bryony|Citrine|Nessa|Looking Glass|Glass Nebula|Askel|Lirra|Soth|Yasha|Toras|Brask|Quiet Stone|Orun Hold|Kesh Varo|Meridian|Quarrie|Marit|Greywall|Anwen|Bastian|Weather Engine|Aubrel|Ostrin|Mallory|Stannard|Civic Guard|Tamsin|Hollow Crown|hostage|Vagrant|Corriden|Lisle|Aalto|Lodestar|Istra|Kaminski|Pipit|Ordinal|Kovar|Ninefold|Keystone|Cinder Vale|Sennet|Lantry|Abernethy|Ilves|Mossback|Clementine|Hollyhock|Sundered|Ambry|Threnody|Gilded Vow|Achterberg|Ebner|Grange|Saradai|Stormcairn|Remembrance|Idaro|Hythe|Arbiter|tilting|Oriel|Prentice|Lapwing|Axiom|Falk|Steiner|Savant|Whinmoor|Solberg|Tangent|Reuter|Hammerfall|Harwick|Elvet|Durren|Gleaner|Thackeray|Provost|Frome|Ingleby|Sandling|Lammas|Kilbride|Taluun|Petrel|Hartwell|Saskia|Heron|Quintero|Mateus|Ashdown|Halvard|Coxswain|Wexley|Yarrow|Vossberg|Plainchant|Whitcombe|Duquesne|Albrecht|Neutral Point|\[[a-zA-Z_]+\]|undefined|Intergalactic Agency|the Agency/;
+  check('sim30: no other simulation\'s names leak in', !LEAK30.test(th), (th.match(new RegExp(`.{0,60}(${LEAK30.source}).{0,60}`)) ?? [''])[0]);
+  await pg.screenshot({ path: `${SHOTS}/sim30-02-outcome.png` });
+  if (await pg.locator('[data-testid=outcome-aar]').count()) await pg.click('[data-testid=outcome-aar]');
+  await pg.waitForTimeout(300);
+  const aarH = (await pg.locator('[data-testid=aar]').count()) ? await pg.innerText('[data-testid=aar]') : '';
+  check('sim30: AAR is available, cites regulations and has no percentages', /Last Watch at Halden Gate/i.test(aarH) && /ISA regulations/.test(aarH) && !/\d\s*%/.test(aarH), aarH.slice(0, 200));
+  await pg.screenshot({ path: `${SHOTS}/sim30-03-aar.png`, fullPage: true });
+  if (await pg.locator('[data-testid=aar-close]').count()) await pg.click('[data-testid=aar-close]');
+  await pg.setViewportSize({ width: 390, height: 844 });
+  await pg.waitForTimeout(400);
+  const ovH = await pg.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  check('sim30 phone: no horizontal overflow', ovH <= 0, `overflow ${ovH}px`);
+  await ctxH.close();
+}
+
 // ============================================================== v0.8.0 =====
 // The Captain's Handbook: contents, articles, search, bridge commands in every timeline (state untouched),
 // report citations, spoiler safety, desktop and phone width.

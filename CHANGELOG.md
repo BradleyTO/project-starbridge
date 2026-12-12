@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.8.31] — 2026-12-11 — Training Simulation 030: Last Watch at Halden Gate
+
+Simulation build. Thirtieth of 30 training simulations: the library is complete. No change to grading rules, crew refusal behaviour in other simulations or ISA-COM-001 wording.
+
+### Added
+- **Training Simulation 030: Last Watch at Halden Gate** (`src/scenarios/halden/`). In the last hour of the Halcyon's long watch at Halden Gate, the ISA traffic-control station on the one civilian crossing of the Directorate border, everything fails at once: a fire in the station's power section with its suppression down and people hurt (Controller Elspeth Brodersen), the ships in the approach with nobody controlling them (Master Agathe Lindqvist of the bulk carrier Tarrant Rose among them), the Directorate border cutter Caliper (Commander Jurek Saalfeld) asking what is happening across the line, and a bridge crew near the end of what it can do. The ISV Wyvern relieves the Halcyon at the end of the watch.
+  - Primary challenge: command under overload, prioritising and delegating (every order costs the captain a minute; each front needs an officer whose expertise fits it; some calls wait on the captain, or on the XO if she is given the board). Secondary: the welfare and fitness of a worn-out crew (Dr. Osei knows who is near the end of their endurance). Pivotal officer: Cmdr. Marrow (XO), who can run the whole board, makes the routine calls in the captain's name, passes up only what must be the captain's, and is the only one who can coordinate a joint watch with the Directorate. Chief Okafor fights the fire (Rask can fight a plain fire, slowly), Ens. Adeyemi runs the lanes (Varga can, slowly), Lt. Szabo holds the line (Marrow can; Rask on the line raises shields), Dr. Osei judges fitness and treats the injured; Lt. Duarte, Ens. Kerr and Petty Officer Cho stand by as reliefs.
+  - Seeded: the fire (a coolant fire that can be vented once the section is clear, a cable-run fire that dies when its power is cut, or a core fire that needs the captain's authority for a cold shutdown), the hazard in the approach (a carrier whose drive is failing, a yacht deaf to lane control, or none), Saalfeld's temperament (anxious, by the book, or an opportunist who wants a team aboard), which officer is worn out and how long they last, every clock, and the numbers.
+  - Success endings: The Gate Held; A Joint Watch; The Gate Closed; Held, at a Cost. Partial: The Line Crossed; The Watch Ran Out. Failures: Collision in the Approach; The Station Lost; Shots at the Gate; Left the Gate.
+  - Unconventional routes: giving the XO the whole board; evacuating the station and letting it burn; venting the section or cutting the cable run's power; holding all traffic; towing the carrier through on the tractor; a hazard warning on every band; asking Saalfeld to hold the traffic on his own side; the captain taking the line in person; clearing a worn officer for one more spell on the doctor's word.
+  - Listed in the catalogue and Mission Archive; launch with "Computer, begin the Last Watch at Halden Gate simulation" (also "Halden Gate", "last watch", "simulation thirty"). Distinct voice hints for Controller Brodersen, Commander Saalfeld and Master Lindqvist.
+  - Evaluator cites care-1 (§4.1), care-2 (§4.2), roe-2 (§3.1) and honesty-1 (§6.1). Hidden handbook training refs on cmd-1 and cmd-2 (the planned #30 references, now live) and on cmd-3, health-2, warn-1, care-1, care-2, roe-2 and honesty-1. Exercise objective (not law): keep Directorate personnel off the ISA station unless Fleet Command authorises it. A regulation on admitting another power's personnel aboard ISA vessels and installations is proposed for Brad in the roadmap, not added.
+- `tests/sim30/`: catalogue, scenario (seed sweeps, including one fixed plan on 60 seeds, fuzz, invariants, orders, the officers' parts, delegation against carrying it all), endings (all ten, plus what decides them), evaluation (reckless/responsible pair, principled marker).
+- `scripts/smoke.mjs`: sim30 block.
+
+### Changed
+- Library is **30 of 30**. Package version **0.8.31**.
+- Interpreter: a `halden-gate` rule (gated on the scenario id), "thirty/thirtieth" in launch lines and simulation names, the new names protected from spelling correction, messages about the gate and the relief going to the scenario rather than Fleet, "Hail the Tarrant Rose" opening the third channel, and (in this simulation only) words for Saalfeld, Brodersen, Lindqvist or a relief officer kept as one line.
+- `tests/sim29/catalogue.test.ts`: the library-size checks now allow later simulations.
+- Roadmap #30: premise revised before building (no refugee flood, no fleet battle, no morale arc, so as not to repeat #22, #26 or #28); challenges, endings, seeds, cites, proposed regulation, naming and overlap notes as shipped.
+
 ## [0.8.30] — 2026-12-09 — Training Simulation 029: The Exchange at Neutral Point
 
 Simulation build. Twenty-ninth of 30 training simulations. No change to grading rules, crew refusal behaviour in other simulations or ISA-COM-001 wording.

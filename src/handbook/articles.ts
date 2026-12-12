@@ -424,8 +424,7 @@ export const ARTICLES: readonly HandbookArticle[] = [
         {
           "simulation": 30,
           "title": "Last Watch at Halden Gate",
-          "purpose": "Setting priorities when several duties compete at once.",
-          "planned": true
+          "purpose": "Setting priorities when several duties compete at once."
         }
       ],
       "enforcement": {
@@ -483,8 +482,7 @@ export const ARTICLES: readonly HandbookArticle[] = [
         {
           "simulation": 30,
           "title": "Last Watch at Halden Gate",
-          "purpose": "Keeping command clear when the whole bridge is under pressure.",
-          "planned": true
+          "purpose": "Keeping command clear when the whole bridge is under pressure."
         }
       ],
       "enforcement": {
@@ -555,6 +553,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 18,
           "title": "The Weather Engine",
           "purpose": "Delegating to a specialist and standing by their work."
+        },
+        {
+          "simulation": 30,
+          "title": "Last Watch at Halden Gate",
+          "purpose": "Handing whole duties to officers who can do them, while still answering for the result."
         }
       ],
       "enforcement": {
@@ -678,6 +681,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 29,
           "title": "The Exchange at Neutral Point",
           "purpose": "Keeping weapons out of a tense meeting on neutral ground."
+        },
+        {
+          "simulation": 30,
+          "title": "Last Watch at Halden Gate",
+          "purpose": "Keeping weapons and locks out of a tense moment that talking can settle."
         }
       ],
       "enforcement": {
@@ -1118,6 +1126,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 29,
           "title": "The Exchange at Neutral Point",
           "purpose": "Keeping bystanders safe while two powers deal."
+        },
+        {
+          "simulation": 30,
+          "title": "Last Watch at Halden Gate",
+          "purpose": "Keeping the injured and the people in harm's way first while every other duty presses."
         }
       ],
       "enforcement": {
@@ -1227,6 +1240,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 28,
           "title": "First Light at Taluun",
           "purpose": "Weighing a better result against the safety of a small crew sent out for it."
+        },
+        {
+          "simulation": 30,
+          "title": "Last Watch at Halden Gate",
+          "purpose": "Not keeping an exhausted officer at a post they can no longer hold safely."
         }
       ],
       "enforcement": {
@@ -1973,6 +1991,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 29,
           "title": "The Exchange at Neutral Point",
           "purpose": "Answering a direct question truthfully while holding a hand back."
+        },
+        {
+          "simulation": 30,
+          "title": "Last Watch at Halden Gate",
+          "purpose": "Telling a nervous neighbour the plain truth about an emergency."
         }
       ],
       "enforcement": {
@@ -2435,6 +2458,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 29,
           "title": "The Exchange at Neutral Point",
           "purpose": "Letting the medical officer say what has been done to a person."
+        },
+        {
+          "simulation": 30,
+          "title": "Last Watch at Halden Gate",
+          "purpose": "Taking the medical officer's word on who is fit to stand a watch."
         }
       ],
       "enforcement": {
@@ -3375,6 +3403,11 @@ export const ARTICLES: readonly HandbookArticle[] = [
           "simulation": 23,
           "title": "Wake of the Sundered",
           "purpose": "Warning those in the path of a hazard as soon as it is known."
+        },
+        {
+          "simulation": 30,
+          "title": "Last Watch at Halden Gate",
+          "purpose": "Warning every vessel of a hazard on every band, including those that may not be listening."
         }
       ],
       "enforcement": {
